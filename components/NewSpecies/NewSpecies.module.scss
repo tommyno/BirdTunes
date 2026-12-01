@@ -1,7 +1,6 @@
 .wrap {
-  background-color: var(--color-winter);
+  margin-top: var(--spacing-4);
   padding: var(--spacing-3);
-  border-radius: var(--border-radius);
-  line-height: 1.8;
-  text-align: center;
+  border-radius: var(--border-radius-large);
+  background-color: var(--color-lichen);
 }

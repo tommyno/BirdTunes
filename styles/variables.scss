@@ -1,21 +1,39 @@
 // Global variables
 :root {
 
-  // Fonts (system fonts)
-  --font-default: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  // --font-decorative: Georgia, Times, Times New Roman, serif;
+  // Fonts (--font-alegreya and --font-alegreya-sans are set up in pages/_app.tsx)
+  // Languages Alegreya doesn't cover, like Japanese, use the system fonts
+  --font-default: var(--font-alegreya-sans), system-ui, sans-serif;
+  --font-serif: var(--font-alegreya), Georgia, serif;
+
+  // Font sizes, a step bigger than usual since Alegreya looks small for its size
+  --text-xsmall: 0.875rem;
+  --text-small: 1rem;
+  --text-base: 1.125rem;
+  --text-large: 1.25rem;
+  --text-heading: 1.625rem;
+  --text-title: clamp(2rem, 1.6rem + 1.5vw, 2.5rem);
+
+  // Only weights 400 and 500 are loaded
+  --weight-medium: 500;
 
   // Colors
+  // The header green is repeated in pages/_app.tsx, StationMap.tsx,
+  // public/site.webmanifest and public/favicon.svg
   --color-white: #ffffff;
-  --color-black: #1D1D1F;
-  --color-gray: #757575;
-  --color-gray-dark: #5e5e5e; // muted text on --color-winter/--color-lichen (WCAG AA)
-  --color-forrest: #314023;
-  --color-pine-needle: #5f7e44;
-  --color-moss: #8c9485;
-  --color-winter: #e7e7e7;
-  --color-lichen: #dfe5da;
-  --color-red: #f45338;
+  --color-charcoal: #1c2b26; // text
+  --color-gray: #4a5b54; // muted text, readable on every lichen shade (WCAG AA)
+  --color-gray-light: #6f8178; // input borders
+  --color-lichen-light: #f5f7ee; // page background
+  --color-lichen: #e5eadb;
+  --color-lichen-dark: #d6ddcb;
+  --color-sage: #9aab9f; // waveform
+  --color-fern: #5d8a70; // waveform where the bird is heard
+  --color-green: #2b4a3d;
+  --color-green-light: #426355; // highlights on green
+  --color-green-dark: #1d342b;
+  --color-mint: #a3e0bd; // favourites and the clip being played
+  --color-red: #bf3a28; // error text
 
   // Spacing
   --spacing-1: 4px;
@@ -33,6 +51,12 @@
   // Gaps and gutters
   --gap: var(--spacing-3);
 
-  // Border
-  --border-radius: var(--spacing-3);
+  // Border: nearly square, like printed plates
+  --border-radius: 3px;
+  --border-radius-large: 5px;
+
+  // Smallest comfortable height for things you tap
+  --control-height: 44px;
+
+  --shadow: 0 8px 30px rgb(0 0 0 / 0.16);
 }

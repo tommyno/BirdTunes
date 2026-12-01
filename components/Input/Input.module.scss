@@ -1,14 +1,23 @@
 .input {
   width: 100%;
-  padding: var(--spacing-2) var(--spacing-3);
-  border: 1px solid var(--color-winter);
+  height: var(--control-height);
+  // Room for the clear button on the right
+  padding: 0 var(--control-height) 0 var(--spacing-3);
+  border: 2px solid var(--color-gray-light);
   border-radius: var(--border-radius);
-  font-family: var(--font-default);
-  font-size: 1rem;
+  font-size: var(--text-base);
+  color: var(--color-charcoal);
+  background-color: var(--color-white);
+  -webkit-appearance: none;
+  appearance: none;
 
-  &:focus,
-  &:hover {
+  &::placeholder {
+    color: var(--color-gray);
+    opacity: 1;
+  }
+
+  &:focus {
     outline: none;
-    border-color: var(--color-forrest);
+    border-color: var(--color-green);
   }
 }

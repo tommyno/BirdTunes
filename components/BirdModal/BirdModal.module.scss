@@ -3,16 +3,47 @@
 }
 
 .image {
-  border-radius: var(--border-radius);
-  margin-bottom: var(--spacing-3);
+  width: 100%;
+  background-color: var(--color-lichen-dark);
+
+  // Crop the photo on short screens, so there's room for the recordings.
+  // Keeps more of the top, where the bird's head usually is
+  @media (max-height: 740px) {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
 }
 
-.header {
-  text-align: center;
+.details {
+  padding: var(--spacing-3);
 }
 
-.detections {
-  margin-top: var(--spacing-5);
-  margin-bottom: var(--spacing-5);
-  text-align: center;
+.title {
+  font-size: var(--text-title);
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--spacing-4);
+  margin-top: var(--spacing-1);
+}
+
+.scientificName {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-green);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.detectionsTitle {
+  margin: var(--spacing-4) 0 var(--spacing-2);
+  font-size: var(--text-base);
 }

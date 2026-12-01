@@ -1,12 +1,16 @@
 .wrap {
-  margin: var(--spacing-4) auto;
+  margin-bottom: var(--spacing-4);
   position: relative;
   max-width: 400px;
 }
 
 .button {
   position: absolute;
-  right: var(--spacing-2);
-  top: 50%;
-  transform: translateY(-50%);
+  right: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height);
+  height: var(--control-height);
 }

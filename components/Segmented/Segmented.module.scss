@@ -1,0 +1,34 @@
+.wrap {
+  display: inline-flex;
+  gap: calc(var(--spacing-1) / 2);
+  max-width: 100%;
+  padding: calc(var(--spacing-1) / 2);
+  border-radius: var(--border-radius-large);
+  background-color: var(--color-lichen);
+}
+
+.option {
+  flex: 1 0 auto;
+  min-height: 40px;
+  padding: 0 var(--spacing-4);
+  border-radius: var(--border-radius);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  // Long labels, like the German ones, on small phones
+  @media (max-width: 380px) {
+    padding: 0 var(--spacing-2);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-lichen-dark);
+    }
+  }
+
+  &.-selected {
+    background-color: var(--color-green);
+    color: var(--color-white);
+  }
+}

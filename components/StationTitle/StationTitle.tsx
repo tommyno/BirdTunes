@@ -4,8 +4,11 @@ import Link from "next/link";
 import { Species } from "types/api";
 import { useTranslation } from "hooks/useTranslation";
 import { useQueryParam } from "hooks/useQueryParams";
+import { classNames } from "utils/classNames";
+import { formatNumber } from "utils/number";
 import { cleanStationName, getPageTitle } from "utils/species";
 import { buildHref } from "utils/url";
+import { Icon } from "components/Icon";
 import { FavouriteButton } from "components/FavouriteButton";
 import styles from "./StationTitle.module.scss";
 
@@ -66,13 +69,12 @@ export const StationTitle: React.FC<Props> = ({
           title={t("showMore")}
         >
           {displayName}
-          <img
-            src="/icons/chevron-down.svg"
-            alt=""
-            className={styles.expandIcon}
-            style={{
-              transform: isExpanded ? "rotate(180deg)" : "rotate(0deg)",
-            }}
+          <Icon
+            name="chevronDown"
+            className={classNames(
+              styles.expandIcon,
+              isExpanded && styles["-expanded"]
+            )}
           />
         </button>
       </h2>
@@ -83,12 +85,12 @@ export const StationTitle: React.FC<Props> = ({
             href={buildHref("/map", { station: stationId, lang })}
             className={styles.iconButton}
           >
-            <img src="/icons/pin.svg" className={styles.icon} alt="" />
+            <Icon name="pin" />
             {t("map")}
           </Link>
 
           <button onClick={handleShare} className={styles.iconButton}>
-            <img src="/icons/share.svg" alt="" className={styles.icon} />
+            <Icon name="share" />
             {t("share")}
           </button>
 
@@ -100,9 +102,14 @@ export const StationTitle: React.FC<Props> = ({
       )}
 
       {!isLoadingSpecies && (
-        <p>
-          {speciesData?.length || 0} {t("species")} · {totalDetections}{" "}
-          {t("detections")}
+        <p className={styles.totals}>
+          <span>
+            <strong>{speciesData?.length || 0}</strong> {t("species")}
+          </span>
+          <span>
+            <strong>{formatNumber(totalDetections ?? 0, lang)}</strong>{" "}
+            {t("detections")}
+          </span>
         </p>
       )}
 

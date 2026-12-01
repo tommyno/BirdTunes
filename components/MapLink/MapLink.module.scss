@@ -1,20 +1,26 @@
-// Pill shaped to match the search input it sits next to
+// Stretches to the height of the search input it sits next to
 .link {
   display: flex;
   align-items: center;
-  gap: var(--spacing-1);
+  gap: var(--spacing-2);
   padding: 0 var(--spacing-4);
-  border-radius: 50px;
-  background-color: var(--color-winter);
+  border-radius: var(--border-radius);
+  background-color: var(--color-green);
+  color: var(--color-white);
+  font-weight: var(--weight-medium);
   white-space: nowrap;
+  transition: background-color 0.15s ease;
 
-  &:hover {
-    filter: brightness(0.9);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-green-dark);
+    }
   }
 }
 
 .icon {
   width: 24px;
+  height: 24px;
 }
 
 // Icon-only button on small screens

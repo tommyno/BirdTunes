@@ -2,19 +2,29 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2) max(var(--gap), (100% - 1700px) / 2);
+  background-color: var(--color-green);
   color: var(--color-white);
-  padding: var(--spacing-1) var(--gap) var(--spacing-6);
+
+  // The green outline from core.scss doesn't show on green
+  :focus-visible {
+    outline-color: currentColor;
+  }
+}
+
+.title {
+  flex: none;
 }
 
 .logoWrap {
   display: flex;
   align-items: center;
-  gap: var(--spacing-1);
+  gap: var(--spacing-2);
+  min-height: var(--control-height);
 }
 
+// Lines up the arrow itself, not the empty space around it, with the page
 .arrow {
-  rotate: 270deg;
-
-  // Filter: Make the arrow white
-  filter: invert(1);
+  margin-left: calc(-1 * var(--spacing-1));
 }

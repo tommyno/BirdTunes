@@ -1,9 +1,19 @@
 .footer {
-  padding: var(--spacing-4) var(--gap);
+  padding: var(--spacing-4) max(var(--gap), (100% - 1700px) / 2);
   display: flex;
   justify-content: space-between;
-  background-color: var(--color-forrest);
+  background-color: var(--color-green);
   color: var(--color-white);
   position: sticky;
   top: 100vh;
+
+  :focus-visible {
+    outline-color: currentColor;
+  }
+}
+
+.github {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
 }

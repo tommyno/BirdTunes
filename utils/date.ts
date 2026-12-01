@@ -27,7 +27,7 @@ export const timeAgo = (date: string, t: (key: TranslationKey) => string) => {
 const toLocalRecordedDate = (date: string) => new Date(date.split(/[+]/)[0]);
 
 // undefined = use the browser's default locale, except for Norwegian
-const toDateLocale = (locale?: string | null) =>
+export const toIntlLocale = (locale?: string | null) =>
   locale === "no" ? "no" : undefined;
 
 // Ex: 11. sept (use local time, without timezone)
@@ -36,7 +36,7 @@ export const dateShort = (date?: string, locale?: string | null) => {
     return;
   }
 
-  return new Intl.DateTimeFormat(toDateLocale(locale), {
+  return new Intl.DateTimeFormat(toIntlLocale(locale), {
     month: "short",
     day: "numeric",
   }).format(toLocalRecordedDate(date));
@@ -44,7 +44,7 @@ export const dateShort = (date?: string, locale?: string | null) => {
 
 // Ex: 14:20:46 or 2:20:46 PM
 const formatTime = (dateObject: Date, locale?: string | null) =>
-  new Intl.DateTimeFormat(toDateLocale(locale), {
+  new Intl.DateTimeFormat(toIntlLocale(locale), {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",

@@ -1,4 +1,5 @@
 import type { AppProps } from "next/app";
+import { Alegreya, Alegreya_Sans } from "next/font/google";
 import Head from "next/head";
 import Script from "next/script";
 import { SWRConfig } from "swr";
@@ -8,16 +9,35 @@ import { useRestoreLanguage } from "hooks/useRestoreLanguage";
 
 import "styles/index.scss";
 
+// Downloaded at build time and served from our own site. The subsets listed
+// here are preloaded, other alphabets (like Cyrillic) load when needed
+const alegreya = Alegreya({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+
+const alegreyaSans = Alegreya_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+});
+
 export default function App({ Component, pageProps }: AppProps) {
   const isLocalhost = useIsLocalhost();
   useRestoreLanguage();
 
   return (
     <>
+      <style jsx global>{`
+        :root {
+          --font-alegreya: ${alegreya.style.fontFamily};
+          --font-alegreya-sans: ${alegreyaSans.style.fontFamily};
+        }
+      `}</style>
+
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta charSet="utf-8" />
-        <meta name="theme-color" content="#314023" />
+        <meta name="theme-color" content="#2b4a3d" />
         <link
           rel="icon"
           type="image/png"

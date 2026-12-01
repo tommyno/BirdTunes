@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useTranslation } from "hooks/useTranslation";
 import { useQueryParam } from "hooks/useQueryParams";
 import { buildHref } from "utils/url";
+import { Icon } from "components/Icon";
 import { LanguageSwitcher } from "components/LanguageSwitcher";
+import { Logo } from "components/Logo";
 import styles from "./Header.module.scss";
 
 type Props = {
@@ -17,15 +19,15 @@ export const Header: React.FC<Props> = ({ showArrow = true }) => {
 
   return (
     <div className={styles.header}>
-      <h1 className="h3">
+      <h1 className={styles.title}>
         <Link href={buildHref("/", { lang })} className={styles.logoWrap}>
           {showArrow && (
-            <img
-              src="/icons/arrow-up.svg"
-              alt={t("backToHomepage")}
-              className={styles.arrow}
-            />
+            <>
+              <Icon name="arrowLeft" className={styles.arrow} />
+              <span className="visually-hidden">{t("backToHomepage")}</span>
+            </>
           )}
+          <Logo />
           <span>BirdTunes</span>
         </Link>
       </h1>

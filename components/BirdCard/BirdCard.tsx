@@ -3,7 +3,9 @@ import React from "react";
 import { BirdModalData } from "types/birdModal";
 import { useTranslation } from "hooks/useTranslation";
 import { timeAgo } from "utils/date";
+import { formatNumber } from "utils/number";
 import { useModal } from "contexts/ModalContext";
+import { Icon } from "components/Icon";
 import styles from "./BirdCard.module.scss";
 
 type Props = {
@@ -34,15 +36,12 @@ export const BirdCard: React.FC<Props> = ({ data }) => {
       role="button"
       tabIndex={0}
     >
-      <div className={styles.wrap}>
-        <div
-          className={styles.imageWrap}
-          style={{ backgroundColor: `${data.color}40` }} // Reduce intensity of color
-        >
+      <div className={styles.imageWrap}>
+        <div className={styles.photo}>
           <img
             src={data.imageUrl}
             alt={data.commonName}
-            className={`${styles.image} fade-in-image fade-in-image-remove`}
+            className="fade-in-image fade-in-image-remove"
             loading="lazy"
             width={400}
             height={400}
@@ -50,17 +49,17 @@ export const BirdCard: React.FC<Props> = ({ data }) => {
               e.currentTarget.classList.remove("fade-in-image-remove")
             }
           />
-
-          <div className={styles.observations}>
-            <img src="/icons/eye.svg" alt="" />
-            {data.detections.total}
-          </div>
         </div>
 
-        <h3 className={styles.title}>{data.commonName}</h3>
-
-        <p className={styles.heardFor}>{timeAgo(data.latestDetectionAt, t)}</p>
+        <div className={styles.observations}>
+          <Icon name="sound" className={styles.soundIcon} />
+          {formatNumber(data.detections.total, data.lang)}
+        </div>
       </div>
+
+      <h3 className={styles.title}>{data.commonName}</h3>
+
+      <p className={styles.heardFor}>{timeAgo(data.latestDetectionAt, t)}</p>
     </div>
   );
 };

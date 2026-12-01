@@ -277,6 +277,12 @@ export const translations = {
     no: "Oppdater",
     sv: "Uppdatera",
   },
+  language: {
+    en: "Language",
+    de: "Sprache",
+    no: "Språk",
+    sv: "Språk",
+  },
   backToHomepage: {
     en: "Go back to homepage",
     de: "Zurück zur Startseite",

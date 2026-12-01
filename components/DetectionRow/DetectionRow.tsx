@@ -6,6 +6,7 @@ import { useTranslation } from "hooks/useTranslation";
 import { WAVEFORM_BAR_COUNT } from "utils/audio";
 import { classNames } from "utils/classNames";
 import { dateShort, formatSeconds, timeDetailed } from "utils/date";
+import { Icon } from "components/Icon";
 import styles from "./DetectionRow.module.scss";
 
 const KEYBOARD_SEEK_STEP_SECONDS = 1;
@@ -151,10 +152,7 @@ export const DetectionRow: React.FC<Props> = ({
           {isLoading ? (
             <span className={styles.spinner} />
           ) : (
-            <img
-              src={isPlaying ? "/icons/pause.svg" : "/icons/play.svg"}
-              alt=""
-            />
+            <Icon name={isPlaying ? "pause" : "play"} />
           )}
         </span>
 

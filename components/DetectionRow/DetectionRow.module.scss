@@ -1,16 +1,45 @@
+// The row's colors, switched all at once when it's the one being played
 .row {
+  --row-background: var(--color-lichen);
+  --row-text: var(--color-charcoal);
+  --row-muted: var(--color-gray);
+  --row-detection: var(--color-white);
+  --row-button: var(--color-green);
+  --row-button-icon: var(--color-white);
+  --row-bar: var(--color-sage);
+  --row-bar-detected: var(--color-fern);
+  --row-bar-played: var(--color-green);
+
   display: flex;
   align-items: center;
-  gap: var(--spacing-3);
-  padding: var(--spacing-1) var(--spacing-3) var(--spacing-1) var(--spacing-1);
-  margin-bottom: var(--spacing-1);
-  border-radius: var(--border-radius);
-  background: var(--color-winter);
+  gap: var(--spacing-2);
+  min-height: var(--spacing-8);
+  padding: 0 var(--spacing-2);
+  border-radius: var(--border-radius-large);
+  background: var(--row-background);
+  color: var(--row-text);
   text-align: left;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  & + & {
+    margin-top: var(--spacing-1);
+  }
 
   &.-active {
-    background: var(--color-lichen);
+    --row-background: var(--color-green);
+    --row-text: var(--color-white);
+    --row-muted: var(--color-lichen-dark);
+    --row-detection: var(--color-green-light);
+    --row-button: var(--color-mint);
+    --row-button-icon: var(--color-green);
+    --row-bar-detected: var(--color-lichen-dark);
+    --row-bar-played: var(--color-mint);
+
+    // The green outline from core.scss doesn't show on green
+    :focus-visible {
+      outline-color: var(--color-mint);
+      outline-offset: calc(-1 * var(--spacing-1) / 2);
+    }
   }
 }
 
@@ -18,7 +47,10 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--spacing-3);
+  gap: var(--spacing-2);
+  min-height: var(--control-height);
+  border-radius: var(--border-radius);
+  text-align: left;
 }
 
 .icon {
@@ -26,16 +58,12 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: var(--spacing-6);
-  height: var(--spacing-6);
+  width: var(--spacing-7);
+  height: var(--spacing-7);
   border-radius: 50%;
-  background: var(--color-forrest);
-
-  img {
-    width: 14px;
-    height: 14px;
-    filter: brightness(0) invert(1);
-  }
+  background: var(--row-button);
+  color: var(--row-button-icon);
+  transition: background-color 0.2s ease, color 0.2s ease;
 
   &.-empty {
     background: none;
@@ -43,9 +71,9 @@
 }
 
 .spinner {
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--color-white);
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -54,17 +82,19 @@
 .when {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 
 .time {
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .date {
-  font-size: 0.75rem;
-  color: var(--color-gray-dark);
+  font-size: var(--text-xsmall);
+  color: var(--row-muted);
 }
 
 .waveform {
@@ -72,7 +102,7 @@
   flex: 1;
   align-items: center;
   gap: calc(var(--spacing-1) / 2);
-  height: var(--spacing-6);
+  height: var(--spacing-7);
   min-width: 0;
   position: relative;
   cursor: pointer;
@@ -89,8 +119,8 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  border-radius: var(--spacing-1);
-  background: var(--color-white);
+  border-radius: var(--border-radius);
+  background: var(--row-detection);
   pointer-events: none;
 }
 
@@ -99,24 +129,24 @@
   flex: 1;
   min-width: 1px;
   border-radius: 1px;
-  background: var(--color-moss);
+  background: var(--row-bar);
 
   &.-detected {
-    background: var(--color-pine-needle);
+    background: var(--row-bar-detected);
   }
 
   &.-played {
-    background: var(--color-forrest);
+    background: var(--row-bar-played);
   }
 }
 
 .duration {
   flex: none;
-  min-width: var(--spacing-6);
+  min-width: var(--spacing-5);
   text-align: right;
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-gray-dark);
+  font-size: var(--text-xsmall);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--row-muted);
 }
 
 @keyframes spin {

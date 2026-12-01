@@ -1,44 +1,64 @@
-.wrap {
-  margin: var(--spacing-5) 0;
-  position: relative;
-  text-align: center;
-}
-
 .title {
-  font-size: 1.5rem;
-  text-wrap: balance;
-  line-height: 1.1;
-  font-weight: bold;
-  margin-bottom: var(--spacing-2);
+  font-size: var(--text-title);
 }
 
+// Padded and pulled back up, so it's easy to tap without taking more room
 .titleButton {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-1);
+  gap: var(--spacing-2);
+  margin: calc(-1 * var(--spacing-1)) 0;
+  padding: var(--spacing-1) 0;
+  border-radius: var(--border-radius);
+  text-align: left;
+  line-height: inherit;
+  overflow-wrap: anywhere;
+}
+
+.expandIcon {
+  width: 24px;
+  height: 24px;
+  color: var(--color-green);
+  transition: transform 0.15s ease;
+
+  &.-expanded {
+    transform: rotate(180deg);
+  }
 }
 
 .iconWrap {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-3);
-  justify-content: center;
-  margin: var(--spacing-4) 0;
+  gap: var(--spacing-2);
+  margin: var(--spacing-2) 0 var(--spacing-3);
 }
 
 .iconButton {
   display: flex;
   align-items: center;
   gap: var(--spacing-1);
-  padding: var(--spacing-1) var(--spacing-2);
+  min-height: var(--control-height);
+  padding: 0 var(--spacing-3);
   border-radius: var(--border-radius);
-  background-color: var(--color-winter);
+  background-color: var(--color-lichen);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
 
-  &:hover {
-    filter: brightness(0.9);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-lichen-dark);
+    }
   }
 }
 
-.icon {
-  width: 24px;
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--spacing-4);
+  margin-top: var(--spacing-1);
+  color: var(--color-gray);
+
+  strong {
+    color: var(--color-charcoal);
+  }
 }
