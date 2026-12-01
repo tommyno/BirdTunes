@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import {
-  createAudioProcessor,
-  calculateNormalizationGain,
+  calculateClipGain,
   calculateWaveformPeaks,
+  createAudioProcessor,
 } from "utils/audio";
 import { Detection } from "types/api";
 import { ClipInfo } from "types/audio";
@@ -44,19 +44,12 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
   // Read after awaits, so a slow response for an earlier tap doesn't replace
   // the clip the user tapped last
   const currentDetectionIdRef = useRef<number | null>(null);
-  // Tracks whether we fell back to dynamic gain (e.g. iOS PWA where decodeAudioData fails for FLAC)
-  const isDynamicGainRef = useRef(false);
 
   const revokeBlobUrl = () => {
     if (blobUrlRef.current) {
       URL.revokeObjectURL(blobUrlRef.current);
       blobUrlRef.current = null;
     }
-  };
-
-  const stopDynamicGain = () => {
-    processorRef.current?.stopDynamicGain();
-    isDynamicGainRef.current = false;
   };
 
   // Follow the playback position every frame while playing, so the waveform
@@ -91,7 +84,6 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
       audioRef.current.pause();
       audioRef.current.src = "";
     }
-    stopDynamicGain();
     revokeBlobUrl();
   };
 
@@ -104,7 +96,6 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
 
     return () => {
       audio?.pause();
-      stopDynamicGain();
       revokeBlobUrl();
       processorRef.current?.context.close();
       processorRef.current = null;
@@ -149,8 +140,7 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
       return;
     }
 
-    // Stop any active dynamic gain and clean up previous playback
-    stopDynamicGain();
+    // Clean up previous playback
     audio.pause();
     audio.src = "";
     revokeBlobUrl();
@@ -186,7 +176,7 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
       arrayBuffer = await response.arrayBuffer();
       contentType = response.headers.get("content-type") ?? "";
 
-      // Decode the full file to calculate whole-file RMS normalization.
+      // Decode the full file, to measure its loudness and draw the waveform.
       // slice(0) passes a copy, because decodeAudioData detaches the buffer
       // it gets and the original is still needed for the Blob below.
       const decoded = await processor.context.decodeAudioData(
@@ -204,19 +194,19 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
       }));
       if (!isStillWanted()) return;
 
-      const gain = calculateNormalizationGain({ buffer: decoded });
+      const gain = await calculateClipGain({ buffer: decoded });
+      if (!isStillWanted()) return;
+
       processor.setGain(gain);
 
       playFromBytes(arrayBuffer, contentType);
     } catch {
       if (!isStillWanted()) return;
 
-      // decodeAudioData fails in some environments (e.g. iOS PWA + FLAC files).
-      // Fall back to dynamic gain: adjust the gain in real time while playing.
-      // handleAudioPlay starts the gain loop; the duration is picked up in
+      // The clip couldn't be downloaded, decoded or measured. Play it at its
+      // original volume. If it wasn't decoded, the duration is picked up in
       // handleAudioLoadedMetadata instead.
       processor.setGain(1);
-      isDynamicGainRef.current = true;
 
       // Play the file we already downloaded. Only stream the url when the
       // download itself failed.
@@ -239,24 +229,16 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
     setCurrentTime(time);
   };
 
-  // Runs for every resume, also from the lock screen, so the fallback gain
-  // loop is (re)started here rather than in each place that calls play()
   const handleAudioPlay = () => {
     setIsPlaying(true);
-    if (isDynamicGainRef.current) {
-      processorRef.current?.startDynamicGain();
-    }
   };
 
   const handleAudioPause = () => {
     setIsPlaying(false);
-    // Stop the RAF while paused to avoid wasting CPU
-    processorRef.current?.stopDynamicGain();
   };
 
   const handleAudioEnded = () => {
     setIsPlaying(false);
-    stopDynamicGain();
     // Return the row to its idle look. The audio itself needs no rewind:
     // play() on an ended element starts from the beginning.
     setCurrentTime(0);
@@ -270,8 +252,8 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
     }
   };
 
-  // Only needed in the streaming fallback, where we have no decoded buffer to
-  // read the duration from
+  // Only needed when the clip couldn't be decoded, so there is no decoded
+  // buffer to read the duration from
   const handleAudioLoadedMetadata = () => {
     const audio = audioRef.current;
     const detectionId = currentDetectionIdRef.current;
