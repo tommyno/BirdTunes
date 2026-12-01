@@ -25,7 +25,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 
 // Map paint values can't read CSS variables, so the palette from
 // styles/variables.scss is repeated here
-const COLOR_GREEN = "#2b4a3d";
+const COLOR_GREEN = "#12432f";
 const COLOR_WHITE = "#ffffff";
 
 // Station pin size in CSS pixels; the SVG rasterizes at 2x for retina

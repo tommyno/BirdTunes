@@ -63,7 +63,7 @@ export const LanguageSwitcher = () => {
   // as wide as the longest language
   return (
     <div className={styles.wrap}>
-      <Icon name="globe" />
+      <Icon name="globe" className={styles.globe} />
       <span className={styles.name} aria-hidden="true">
         {currentName ?? currentLang}
       </span>

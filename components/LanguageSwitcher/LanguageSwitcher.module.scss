@@ -13,6 +13,13 @@
   }
 }
 
+// Leaves room for the name on the smallest phones
+.globe {
+  @media (max-width: 340px) {
+    display: none;
+  }
+}
+
 .name {
   overflow: hidden;
   text-overflow: ellipsis;

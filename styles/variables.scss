@@ -20,18 +20,17 @@
   // Colors
   // The header green is repeated in pages/_app.tsx, StationMap.tsx,
   // public/site.webmanifest and public/favicon.svg
-  --color-white: #ffffff;
-  --color-charcoal: #1c2b26; // text
-  --color-gray: #4a5b54; // muted text, readable on every lichen shade (WCAG AA)
+  --color-white: #ffffff; // page background
+  --color-charcoal: #0f1a15; // text
+  --color-gray: #33433c; // muted text, readable on every lichen shade (WCAG AA)
   --color-gray-light: #6f8178; // input borders
-  --color-lichen-light: #f5f7ee; // page background
-  --color-lichen: #e5eadb;
-  --color-lichen-dark: #d6ddcb;
-  --color-sage: #9aab9f; // waveform
+  --color-lichen: #d6e2cf; // buttons and player rows
+  --color-lichen-dark: #c3d3ba;
+  --color-sage: #7c9184; // waveform
   --color-fern: #5d8a70; // waveform where the bird is heard
-  --color-green: #2b4a3d;
-  --color-green-light: #426355; // highlights on green
-  --color-green-dark: #1d342b;
+  --color-green: #12432f;
+  --color-green-light: #2b5e48; // highlights on green
+  --color-green-dark: #0b2c1f;
   --color-mint: #a3e0bd; // favourites and the clip being played
   --color-red: #bf3a28; // error text
 
