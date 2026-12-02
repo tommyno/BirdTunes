@@ -4,6 +4,7 @@
     var(--page-gutter) var(--spacing-4);
   display: flex;
   justify-content: space-between;
+  align-items: center;
   background-color: var(--color-green);
   color: var(--color-white);
   position: sticky;
@@ -14,8 +15,13 @@
   }
 }
 
-.github {
+.logoLink {
   display: flex;
-  align-items: center;
-  gap: var(--spacing-1);
+}
+
+// Hangs upside down from the page above. Lifted so the legs, which reach
+// past the logo, end hidden under the page's bottom edge
+.logo {
+  margin-top: calc(-1 * var(--spacing-3));
+  transform: scaleY(-1);
 }

@@ -283,4 +283,10 @@ export const translations = {
     no: "Gå tilbake til forsiden",
     sv: "Tillbaka till startsidan",
   },
+  aboutBirdTunes: {
+    en: "About BirdTunes",
+    de: "Über BirdTunes",
+    no: "Om BirdTunes",
+    sv: "Om BirdTunes",
+  },
 } as const;

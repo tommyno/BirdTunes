@@ -6,7 +6,7 @@ import { Flow } from "components/Flow";
 export const About: React.FC = () => {
   return (
     <Flow>
-      <h2>About</h2>
+      <h2 id="about">About</h2>
       <p>
         BirdTunes lets you explore birds detected at locations around the world.
         See which species have been spotted, listen to their recordings, and
