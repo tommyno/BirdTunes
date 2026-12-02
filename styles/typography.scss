@@ -14,7 +14,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-semibold);
   line-height: 1.15;
   text-wrap: balance;
 }
@@ -32,7 +32,7 @@ h4 {
   font-size: var(--text-base);
 }
 
-// A heavier weight would be faked by the browser
+// Same weight as headings, so bold text doesn't stand out more than they do
 strong {
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-semibold);
 }

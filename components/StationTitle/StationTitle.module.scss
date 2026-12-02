@@ -47,7 +47,7 @@
   // Ghost buttons, so they don't look like the filled totals badges below
   border-radius: var(--border-radius);
   font-size: var(--text-small);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-semibold);
   white-space: nowrap;
 
   > svg {
@@ -80,7 +80,7 @@
   }
 
   strong {
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-semibold);
     color: var(--color-charcoal);
   }
 }

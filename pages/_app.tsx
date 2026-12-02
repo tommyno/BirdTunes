@@ -1,5 +1,5 @@
 import type { AppProps } from "next/app";
-import { Fira_Sans } from "next/font/google";
+import { Nunito } from "next/font/google";
 import Head from "next/head";
 import Script from "next/script";
 import { SWRConfig } from "swr";
@@ -11,11 +11,13 @@ import "styles/index.scss";
 
 // Downloaded at build time and served from our own site. The subsets listed
 // here are preloaded, other alphabets (like Cyrillic) load when needed
-// Italic is for the Latin names
-const firaSans = Fira_Sans({
+// Loaded as one variable font: asking for single weights makes Google return
+// file URLs that Turbopack can't load. No italic file: the Latin names are the
+// only italic text, and the browser's slanted version looks almost the same
+const nunito = Nunito({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
+  weight: "variable",
+  style: "normal",
 });
 
 export default function App({ Component, pageProps }: AppProps) {
@@ -26,7 +28,7 @@ export default function App({ Component, pageProps }: AppProps) {
     <>
       <style jsx global>{`
         :root {
-          --font-fira-sans: ${firaSans.style.fontFamily};
+          --font-nunito: ${nunito.style.fontFamily};
         }
       `}</style>
 

@@ -1,9 +1,9 @@
 // Global variables
 :root {
 
-  // Font (--font-fira-sans is set up in pages/_app.tsx)
-  // Languages Fira Sans doesn't cover, like Japanese, use the system fonts
-  --font-default: var(--font-fira-sans), system-ui, sans-serif;
+  // Font (--font-nunito is set up in pages/_app.tsx)
+  // Languages Nunito doesn't cover, like Japanese, use the system fonts
+  --font-default: var(--font-nunito), system-ui, sans-serif;
 
   // Font sizes. Text fields use --text-base, since iOS zooms in on anything
   // smaller than 16px
@@ -14,8 +14,8 @@
   --text-heading: 1.5rem;
   --text-title: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
 
-  // Only weights 400 and 500 are loaded
-  --weight-medium: 500;
+  // Regular text is 400. Nunito is light, so emphasis needs semibold
+  --weight-semibold: 600;
 
   // Colors
   // The header green is repeated in pages/_app.tsx, StationMap.tsx,
