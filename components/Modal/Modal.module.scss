@@ -21,10 +21,10 @@
 
 .wrap {
   margin: var(--gap);
-  padding: var(--spacing-2);
+  padding: var(--spacing-3);
   background-color: var(--color-white);
   // Follows the curve of the photo inside, one padding further out
-  border-radius: calc(var(--border-radius-large) + var(--spacing-2));
+  border-radius: calc(var(--border-radius-large) + var(--spacing-3));
   outline: none;
   transform: scale(0.95);
   transition: transform 0.1s ease;
@@ -50,8 +50,8 @@
   width: var(--control-height);
   height: var(--control-height);
   position: absolute;
-  top: var(--spacing-4);
-  right: var(--spacing-4);
+  top: var(--spacing-5);
+  right: var(--spacing-5);
   z-index: 9;
   border-radius: 50%;
   background-color: var(--color-white);

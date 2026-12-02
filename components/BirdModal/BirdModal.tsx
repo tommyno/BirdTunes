@@ -9,6 +9,7 @@ import { getEncyclopediaUrl } from "utils/encyclopedia";
 import { fetcher } from "utils/fetcher";
 import { formatNumber } from "utils/number";
 import { ExternalLink } from "components/ExternalLink";
+import { Icon } from "components/Icon";
 import { Modal } from "components/Modal";
 import { Spinner } from "components/Spinner";
 import { DetectionRow } from "components/DetectionRow";
@@ -62,19 +63,26 @@ export const BirdModal: React.FC<Props> = ({ data: bird, onClose }) => {
   return (
     <Modal onClose={onClose}>
       <div className={styles.content}>
-        <img
-          src={bird.imageUrl}
-          alt={bird.commonName}
-          className={styles.image}
-          loading="eager"
-          width={400}
-          height={400}
-        />
+        <div className={styles.imageWrap}>
+          <img
+            src={bird.imageUrl}
+            alt={bird.commonName}
+            className={styles.image}
+            loading="eager"
+            width={400}
+            height={400}
+          />
+
+          <div className={styles.observations}>
+            <Icon name="sound" className={styles.soundIcon} />
+            {formatNumber(bird.detections.total, locale)} {t("detections")}
+          </div>
+        </div>
 
         <div className={styles.details}>
-          <h2 className={styles.title}>{bird.commonName}</h2>
+          <div className={styles.heading}>
+            <h2 className={styles.title}>{bird.commonName}</h2>
 
-          <div className={styles.facts}>
             <ExternalLink
               href={encyclopediaUrl}
               title={t("wikiTitle")}
@@ -82,13 +90,6 @@ export const BirdModal: React.FC<Props> = ({ data: bird, onClose }) => {
             >
               {bird.scientificName}
             </ExternalLink>
-
-            <span>
-              <strong>
-                {formatNumber(bird.detections.total, locale)}
-              </strong>{" "}
-              {t("detections")}
-            </span>
           </div>
 
           <h3 className={styles.detectionsTitle}>

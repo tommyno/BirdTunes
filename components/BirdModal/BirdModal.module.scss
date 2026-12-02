@@ -20,6 +20,33 @@
   );
 }
 
+.imageWrap {
+  position: relative;
+}
+
+// Same cut-out corner as on the bird cards. Lies on top of the photo and
+// goes a pixel outside it, so the photo's edge doesn't show
+.observations {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-1) var(--spacing-1) 0 var(--spacing-2);
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  border-top-left-radius: var(--border-radius-large);
+  background: var(--color-white);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+}
+
+.soundIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-green);
+}
+
 .details {
   padding-top: var(--spacing-3);
 }
@@ -30,13 +57,14 @@
   overflow-wrap: anywhere;
 }
 
-.facts {
+// The scientific name sits at the right, centred on the name. When both
+// don't fit on one line, it drops below the name, to the left
+.heading {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 0 var(--spacing-4);
-  margin-top: var(--spacing-1);
+  gap: var(--spacing-1) var(--spacing-3);
 }
 
 .scientificName {
