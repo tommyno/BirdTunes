@@ -1,6 +1,6 @@
 # BirdTunes
 
-This is an experimental project to discover and track the birds in our garden. It uses a Raspberry Pi to listen and AI-powered bird sound recognition from [BirdNet Sound ID](https://birdnet.cornell.edu/).
+This is an experimental project to discover and track the birds in our garden. It uses a Raspberry Pi to listen and AI-powered bird sound recognition from [BirdNet Sound ID](https://birdnet.cornell.edu/). Bird names are available in 27 languages, including Norwegian, German, French, Spanish and Japanese.
 
 [![BirdTunes on tablet and phone](docs/preview.png)](https://birdtunes.net)
 
