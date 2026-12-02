@@ -61,7 +61,7 @@ export const StationTitle: React.FC<Props> = ({
 
   return (
     <div className={styles.wrap}>
-      <h2 className={styles.title}>
+      <h2>
         <button
           onClick={() => setIsExpanded(!isExpanded)}
           aria-expanded={isExpanded}

@@ -58,7 +58,7 @@
   }
 
   @media (min-width: 1000px) {
-    font-size: 1.75rem;
+    font-size: var(--text-heading);
   }
 }
 
