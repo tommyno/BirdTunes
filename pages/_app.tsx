@@ -34,6 +34,10 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta charSet="utf-8" />
         <meta name="theme-color" content="#12432f" />
+        {/* The ICO needs sizes, or Chrome picks it over the SVG. The SVG is
+            last so browsers that support it use it, and it follows the
+            light/dark theme */}
+        <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
         <link
           rel="icon"
           type="image/png"
@@ -41,7 +45,6 @@ export default function App({ Component, pageProps }: AppProps) {
           sizes="96x96"
         />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="shortcut icon" href="/favicon.ico" />
         <link
           rel="apple-touch-icon"
           sizes="180x180"
