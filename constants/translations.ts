@@ -92,10 +92,10 @@ export const translations = {
     sv: "arter",
   },
   searchStation: {
-    en: "Search for station name or ID",
-    de: "Nach Stationsname oder ID suchen",
-    no: "Søk etter stasjonsnavn eller ID",
-    sv: "Sök efter stationsnamn eller ID",
+    en: "Station name or ID",
+    de: "Stationsname oder ID",
+    no: "Stasjonsnavn eller ID",
+    sv: "Stationsnamn eller ID",
   },
   newSpecie: {
     en: "new species",
