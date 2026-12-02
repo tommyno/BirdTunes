@@ -25,8 +25,9 @@
   white-space: nowrap;
   transition: border-color 0.15s ease;
 
-  @media (max-width: 600px) {
-    font-size: var(--text-base);
+  // The German labels need about 350px at full size
+  @media (max-width: 360px) {
+    font-size: var(--text-large);
   }
 
   @media (hover: hover) {
