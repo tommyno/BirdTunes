@@ -34,7 +34,6 @@ export type Station = {
 export type SearchStation = {
   id: string;
   name: string;
-  location?: string;
 };
 
 // Compact station tuple written to public/data/stations.json for the map:

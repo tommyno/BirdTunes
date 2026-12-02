@@ -47,8 +47,10 @@
   --spacing-10: 80px;
   --spacing-11: 120px;
 
-  // Gaps and gutters
+  // Gaps and gutters. The page gutter keeps content within 1700px on wide
+  // screens; header, footer and .wrap share it so their edges line up
   --gap: var(--spacing-3);
+  --page-gutter: max(var(--gap), (100% - 1700px) / 2);
 
   // Border: nearly square, like printed plates
   --border-radius: 3px;

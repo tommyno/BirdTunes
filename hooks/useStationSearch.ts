@@ -1,72 +1,48 @@
-import { useEffect, useState } from "react";
+import useSWR from "swr";
 
 import { SearchStation } from "types/api";
+import { useDebouncedValue } from "hooks/useDebouncedValue";
 import { fetchGraphQL } from "utils/fetcher";
 
-type SearchResponse = {
-  data?: {
-    station?: SearchStation;
-    stations?: { nodes: SearchStation[] };
-  };
+const STATION_BY_ID_QUERY = `query ($id: ID!) {
+  station(id: $id) { id name }
+}`;
+
+const STATIONS_BY_NAME_QUERY = `query ($query: String) {
+  stations(query: $query, first: 10) { nodes { id name } }
+}`;
+
+// A number is looked up as a station id, anything else as a name
+const searchStations = async (query: string): Promise<SearchStation[]> => {
+  if (/^\d+$/.test(query)) {
+    const { station } = await fetchGraphQL<{ station: SearchStation | null }>(
+      STATION_BY_ID_QUERY,
+      { id: query }
+    );
+    return station ? [station] : [];
+  }
+
+  const { stations } = await fetchGraphQL<{
+    stations: { nodes: SearchStation[] };
+  }>(STATIONS_BY_NAME_QUERY, { query });
+  return stations.nodes;
 };
 
+// GraphQL, since the REST API can't search stations. The query is in the SWR
+// key, so a slow response for an older query never replaces newer results
 export const useStationSearch = (query: string) => {
-  const [data, setData] = useState<SearchStation[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<Error | null>(null);
+  const debouncedQuery = useDebouncedValue(query.trim(), 300);
 
-  useEffect(() => {
-    const trimmedQuery = query.trim();
+  const { data, isLoading } = useSWR(
+    debouncedQuery ? ["stationSearch", debouncedQuery] : null,
+    // An unknown id answers 404. That and other failures show "no results"
+    ([, searchQuery]) => searchStations(searchQuery).catch(() => []),
+    // Keeps the last results on screen while the next ones load
+    { keepPreviousData: true }
+  );
 
-    if (!trimmedQuery) {
-      setData([]);
-      setIsLoading(false);
-      return;
-    }
+  // Clearing the input clears the results right away
+  if (!query.trim()) return { data: [], isLoading: false };
 
-    // Set when the query changes, so a slow response for an older query
-    // doesn't overwrite the results for the newer one
-    let isStale = false;
-
-    const searchStations = async () => {
-      setIsLoading(true);
-      setError(null);
-
-      try {
-        const isNumeric = /^\d+$/.test(trimmedQuery);
-        // JSON.stringify quotes and escapes the input, so characters like "
-        // can't break the GraphQL query
-        const quotedQuery = JSON.stringify(trimmedQuery);
-
-        const graphqlQuery = isNumeric
-          ? `query { station(id: ${quotedQuery}) { id name location } }`
-          : `query { stations(query: ${quotedQuery}, first: 10) { nodes { id name location } } }`;
-
-        const result: SearchResponse = await fetchGraphQL(graphqlQuery);
-        if (isStale) return;
-
-        if (isNumeric && result.data?.station) {
-          setData([result.data.station]);
-        } else if (!isNumeric && result.data?.stations?.nodes) {
-          setData(result.data.stations.nodes);
-        } else {
-          setData([]);
-        }
-      } catch (err) {
-        if (isStale) return;
-        setError(err as Error);
-        setData([]);
-      } finally {
-        if (!isStale) setIsLoading(false);
-      }
-    };
-
-    const timeoutId = setTimeout(searchStations, 300);
-    return () => {
-      isStale = true;
-      clearTimeout(timeoutId);
-    };
-  }, [query]);
-
-  return { data, isLoading, error };
+  return { data: data ?? [], isLoading };
 };

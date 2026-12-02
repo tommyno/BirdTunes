@@ -11,13 +11,9 @@ export const useTranslation = () => {
     defaultValue: "en",
   }) as Locale;
 
-  const t = (key: TranslationKey): string => {
-    return (
-      translations?.[key]?.[locale] ||
-      translations?.[key]?.["en"] ||
-      "[missing translation]"
-    );
-  };
+  // Languages without their own translations fall back to English
+  const t = (key: TranslationKey): string =>
+    translations[key][locale] ?? translations[key].en;
 
   return { t, locale };
 };

@@ -1,15 +1,7 @@
 import { GetServerSideProps } from "next";
 
-import { getQueryParam } from "hooks/useQueryParams";
-
-// Pass language to _document.tsx (to dynamically set html lang attribute).
-// Shared by every page that needs a correct <html lang>.
-export const getLangServerSideProps: GetServerSideProps<{
-  lang: string;
-}> = async (context) => {
-  return {
-    props: {
-      lang: getQueryParam({ value: context.query.lang, defaultValue: "en" }),
-    },
-  };
-};
+// Renders the page per request, so _document.tsx can read ?lang from the
+// query and set a correct <html lang>. Shared by every page that needs it.
+export const getLangServerSideProps: GetServerSideProps = async () => ({
+  props: {},
+});

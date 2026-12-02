@@ -1,5 +1,6 @@
 import React from "react";
 
+import { ExternalLink } from "components/ExternalLink";
 import { Flow } from "components/Flow";
 
 export const About: React.FC = () => {
@@ -15,59 +16,49 @@ export const About: React.FC = () => {
       <p>
         Detections are made with outdoor microphones that continuously listen to
         the environment and use an AI model from{" "}
-        <a
+        <ExternalLink
           href="https://birdnet.cornell.edu/"
-          target="_blank"
-          rel="noopener noreferrer"
           className="link"
         >
           BirdNET
-        </a>{" "}
+        </ExternalLink>{" "}
         to identify the birds.
       </p>
 
       <p>
         If you want to get started yourself, you can either get a pre-built
         device like the{" "}
-        <a
+        <ExternalLink
           href="https://www.birdweather.com"
-          target="_blank"
-          rel="noopener noreferrer"
           className="link"
         >
           PUC
-        </a>{" "}
+        </ExternalLink>{" "}
         or set up a Raspberry Pi with a microphone, and install{" "}
-        <a
+        <ExternalLink
           href="https://github.com/tphakala/birdnet-go"
-          target="_blank"
-          rel="noopener noreferrer"
           className="link"
         >
           BirdNET-Go
-        </a>
+        </ExternalLink>
         .
       </p>
 
       <p>
         BirdTunes is open source and available on{" "}
-        <a
+        <ExternalLink
           href="https://github.com/tommyno/birdtunes"
-          target="_blank"
-          rel="noopener noreferrer"
           className="link"
         >
           Github
-        </a>{" "}
+        </ExternalLink>{" "}
         and uses data from the{" "}
-        <a
+        <ExternalLink
           href="https://app.birdweather.com"
-          target="_blank"
-          rel="noopener noreferrer"
           className="link"
         >
           BirdWeather API
-        </a>
+        </ExternalLink>
         .
       </p>
     </Flow>

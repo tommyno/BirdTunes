@@ -1,7 +1,7 @@
-import Head from "next/head";
 import { useRouter } from "next/router";
+
 import { API_BASE_URL } from "constants/birdweather";
-import { useTranslation } from "hooks/useTranslation";
+import { getStationCacheKey } from "constants/storage";
 import { getQueryParam } from "hooks/useQueryParams";
 import { getPageTitle } from "utils/species";
 import { fetcher } from "utils/fetcher";
@@ -9,6 +9,7 @@ import { useCachedSWR } from "hooks/useCachedSWR";
 import { Station } from "types/api";
 import { Footer } from "components/Footer";
 import { Header } from "components/Header";
+import { PageHead } from "components/PageHead";
 import { StationView } from "components/StationView";
 import { PopularStations } from "components/PopularStations";
 import { About } from "components/About";
@@ -18,14 +19,13 @@ import { Favourites } from "components/Favourites";
 
 export default function Home() {
   const router = useRouter();
-  const { t } = useTranslation();
 
   const stationId = getQueryParam({
     value: router.query.station,
   });
 
   const { data: displayStation } = useCachedSWR<Station>({
-    cacheKey: `birdtunes-station-${stationId}`,
+    cacheKey: getStationCacheKey(stationId),
     url: stationId ? `${API_BASE_URL}/stations/${stationId}` : null,
     fetcher,
   });
@@ -34,13 +34,7 @@ export default function Home() {
 
   return (
     <>
-      <Head>
-        <title>{title}</title>
-        <meta name="description" content={t("pageDescription")} />
-        <meta name="og:title" content={title} />
-        <meta name="og:description" content={t("pageDescription")} />
-        <meta property="og:image" content="/open-graph-share.png" />
-      </Head>
+      <PageHead title={title} />
 
       <Header showArrow={!!stationId} />
 

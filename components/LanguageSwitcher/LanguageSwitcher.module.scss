@@ -38,8 +38,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  // iOS zooms in on anything smaller than 16px
-  font-size: 1rem;
+  font-size: var(--text-base);
   cursor: pointer;
   opacity: 0;
 }

@@ -1,5 +1,5 @@
 .footer {
-  padding: var(--spacing-4) max(var(--gap), (100% - 1700px) / 2);
+  padding: var(--spacing-4) var(--page-gutter);
   display: flex;
   justify-content: space-between;
   background-color: var(--color-green);

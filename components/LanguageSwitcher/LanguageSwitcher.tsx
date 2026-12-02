@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { useRouter } from "next/router";
 
-import { getQueryParam, setQueryParams } from "hooks/useQueryParams";
+import { setQueryParams } from "hooks/useQueryParams";
 import { storeLanguage } from "hooks/useRestoreLanguage";
 import { useTranslation } from "hooks/useTranslation";
 import { Icon } from "components/Icon";
@@ -40,11 +40,7 @@ const languages = [
 
 export const LanguageSwitcher = () => {
   const router = useRouter();
-  const { t } = useTranslation();
-  const currentLang = getQueryParam({
-    value: router.query.lang,
-    defaultValue: "en",
-  });
+  const { t, locale: currentLang } = useTranslation();
 
   const handleLanguageChange = async (
     e: React.ChangeEvent<HTMLSelectElement>

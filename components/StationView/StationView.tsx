@@ -2,6 +2,7 @@ import React from "react";
 import { useRouter } from "next/router";
 
 import { API_BASE_URL } from "constants/birdweather";
+import { getSpeciesCacheKey } from "constants/storage";
 import { Species } from "types/api";
 import { useTranslation, TranslationKey } from "hooks/useTranslation";
 import { useQueryParams, setQueryParams } from "hooks/useQueryParams";
@@ -31,25 +32,18 @@ type Props = {
 
 export const StationView: React.FC<Props> = ({ stationName }) => {
   const router = useRouter();
-  const isReady = router.isReady;
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
 
-  // Get query parameters with defaults
-  const [params] = useQueryParams({
-    defaults: {
-      lang: "en",
-      period: "all",
-      sort: "active",
-      search: "",
-    },
-    ready: isReady,
-  });
+  const {
+    station: stationId,
+    period,
+    sort,
+    search,
+  } = useQueryParams({ station: "", period: "all", sort: "active", search: "" });
 
-  const { station: stationId, lang, period, sort, search } = params;
-
-  const shouldFetch = isReady && stationId && lang && period;
-  const speciesUrl = shouldFetch
-    ? `${API_BASE_URL}/stations/${stationId}/species?locale=${lang}&period=${period}`
+  // Pages are server-rendered, so the query is ready on the first render
+  const speciesUrl = stationId
+    ? `${API_BASE_URL}/stations/${stationId}/species?locale=${locale}&period=${period}`
     : null;
 
   // Cached per station + period
@@ -60,7 +54,7 @@ export const StationView: React.FC<Props> = ({ stationName }) => {
     isLoading: isLoadingSpecies,
     error: speciesError,
   } = useCachedSWR<Species[]>({
-    cacheKey: `birdtunes-species-${stationId}-${period}`,
+    cacheKey: getSpeciesCacheKey(stationId, period),
     url: speciesUrl,
     fetcher: fetchAllSpeciesPages,
   });
@@ -111,7 +105,6 @@ export const StationView: React.FC<Props> = ({ stationName }) => {
       <NewSpecies
         cachedSpecies={cachedSpecies}
         freshSpecies={freshSpecies}
-        stationId={stationId}
       />
 
       {isLoadingSpecies && (
@@ -130,11 +123,11 @@ export const StationView: React.FC<Props> = ({ stationName }) => {
       <div style={{ position: "relative" }}>
         <BirdCardGrid>
           {speciesList.map((species) => (
-            <BirdCard key={species.id} data={{ ...species, stationId, lang }} />
+            <BirdCard key={species.id} data={{ ...species, stationId }} />
           ))}
         </BirdCardGrid>
 
-        <LastUpdated lang={lang} isUpdating={isLoadingSpecies} />
+        <LastUpdated isUpdating={isLoadingSpecies} />
       </div>
     </>
   );

@@ -16,14 +16,20 @@ type GraphQLStationNode = {
   latestDetectionAt: string | null;
 };
 
-type GraphQLStationsResponse = {
-  data?: {
-    stations?: {
-      pageInfo: { hasNextPage: boolean; endCursor: string | null };
-      nodes: GraphQLStationNode[];
-    };
+type GraphQLStationsData = {
+  stations: {
+    pageInfo: { hasNextPage: boolean; endCursor: string | null };
+    nodes: GraphQLStationNode[];
   };
 };
+
+// The period filter makes the server skip stations that have never had a detection
+const STATIONS_QUERY = `query ($first: Int, $after: String, $period: InputDuration) {
+  stations(first: $first, after: $after, period: $period) {
+    pageInfo { hasNextPage endCursor }
+    nodes { id name coords { lat lon } latestDetectionAt }
+  }
+}`;
 
 const PAGE_SIZE = 5000;
 const MAX_PAGES = 10;
@@ -46,21 +52,14 @@ const fetchAllStations = async (): Promise<GraphQLStationNode[]> => {
   let cursor: string | null = null;
 
   for (let page = 0; page < MAX_PAGES; page++) {
-    // The period filter makes the server skip stations that have never had a detection
-    const graphqlQuery = `query {
-      stations(first: ${PAGE_SIZE}${cursor ? `, after: "${cursor}"` : ""
-      }, period: {count: ${DETECTION_PERIOD_YEARS}, unit: "year"}) {
-        pageInfo { hasNextPage endCursor }
-        nodes { id name coords { lat lon } latestDetectionAt }
+    const { stations }: GraphQLStationsData = await fetchGraphQL(
+      STATIONS_QUERY,
+      {
+        first: PAGE_SIZE,
+        after: cursor,
+        period: { count: DETECTION_PERIOD_YEARS, unit: "year" },
       }
-    }`;
-
-    const result: GraphQLStationsResponse = await fetchGraphQL(graphqlQuery);
-    const stations = result.data?.stations;
-
-    if (!stations) {
-      throw new Error("Error: unexpected GraphQL response");
-    }
+    );
 
     allNodes.push(...stations.nodes);
     console.log(`Fetched ${allNodes.length} stations`);

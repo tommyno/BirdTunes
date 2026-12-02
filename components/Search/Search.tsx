@@ -8,10 +8,7 @@ import styles from "./Search.module.scss";
 
 export const Search: React.FC = () => {
   const { t } = useTranslation();
-  const [searchValue, setSearchValue] = useQueryParam({
-    key: "search",
-    defaultValue: "",
-  });
+  const [searchValue, setSearchValue] = useQueryParam({ key: "search" });
   // Starts from the url, then the input leads. Copying every url update back
   // would undo keystrokes typed while an earlier update was still on its way.
   const [inputValue, setInputValue] = useState(searchValue);

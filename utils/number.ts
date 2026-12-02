@@ -1,5 +1,9 @@
-import { toIntlLocale } from "utils/date";
+import { cachePerLocale } from "utils/date";
+
+const getNumberFormat = cachePerLocale(
+  (intlLocale) => new Intl.NumberFormat(intlLocale)
+);
 
 // Ex: 94 821 or 94,821
 export const formatNumber = (value: number, locale?: string | null) =>
-  new Intl.NumberFormat(toIntlLocale(locale)).format(value);
+  getNumberFormat(locale).format(value);

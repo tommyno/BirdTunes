@@ -24,13 +24,13 @@ export const getItem = <T>(key: string): T | null => {
   }
 };
 
-// Write a string value to localStorage. Skipped when storage is full or
+// Write a value to localStorage as JSON. Skipped when storage is full or
 // blocked.
-export const setItem = (key: string, value: string) => {
+export const setItem = (key: string, value: unknown) => {
   if (typeof window === "undefined") return;
 
   try {
-    window.localStorage.setItem(key, value);
+    window.localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
     console.warn(`[storage] Could not save "${key}":`, error);
   }

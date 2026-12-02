@@ -1,14 +1,13 @@
 import { useEffect } from "react";
 import { useRouter } from "next/router";
 
+import { LANGUAGE_STORAGE_KEY } from "constants/storage";
 import { getQueryParam, setQueryParams } from "hooks/useQueryParams";
 import { getItem, setItem } from "utils/localStorage";
 
-const STORAGE_KEY = "birdtunes-lang";
-
 // Remember the chosen language so it can be restored on visits without ?lang
 export const storeLanguage = (lang: string) => {
-  setItem(STORAGE_KEY, JSON.stringify(lang));
+  setItem(LANGUAGE_STORAGE_KEY, lang);
 };
 
 // Restore the stored language when the url has no ?lang param, so the
@@ -20,7 +19,7 @@ export const useRestoreLanguage = () => {
     if (!router.isReady) return;
     if (router.query.lang) return;
 
-    const storedLang = getItem<string>(STORAGE_KEY);
+    const storedLang = getItem<string>(LANGUAGE_STORAGE_KEY);
     if (typeof storedLang !== "string" || storedLang === "en") return;
 
     setQueryParams({ router, params: { lang: storedLang } });

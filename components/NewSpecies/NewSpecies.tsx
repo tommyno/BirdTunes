@@ -7,18 +7,16 @@ import styles from "./NewSpecies.module.scss";
 type Props = {
   cachedSpecies: Species[];
   freshSpecies: Species[] | undefined;
-  stationId: string | null;
 };
 
 export const NewSpecies: React.FC<Props> = ({
   cachedSpecies,
   freshSpecies,
-  stationId,
 }) => {
   const { t } = useTranslation();
 
   // Only show when we have both cached (previous) and fresh (current) data
-  if (!stationId || !freshSpecies || cachedSpecies.length === 0) return null;
+  if (!freshSpecies || cachedSpecies.length === 0) return null;
 
   // Find species in fresh data that weren't in cached data
   const cachedIds = new Set(cachedSpecies.map((species) => species.id));

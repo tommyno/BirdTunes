@@ -5,11 +5,6 @@ type GetQueryParamProps = {
   defaultValue?: string;
 };
 
-type UseQueryParamsProps = {
-  defaults?: Record<string, string>;
-  ready?: boolean;
-};
-
 type SetQueryParamsProps = {
   router: NextRouter;
   params: Record<string, string | null | undefined>;
@@ -18,7 +13,6 @@ type SetQueryParamsProps = {
 type UseQueryParamProps = {
   key: string;
   defaultValue?: string;
-  ready?: boolean;
 };
 
 // Safely gets a string value from Next.js query params
@@ -54,58 +48,27 @@ export const setQueryParams = async ({ router, params }: SetQueryParamsProps) =>
   );
 };
 
-// Custom hook for managing query parameters with defaults
-export const useQueryParams = (options: UseQueryParamsProps = {}) => {
-  const { defaults = {}, ready = true } = options;
-  const router = useRouter();
+// Read several query parameters, each with a default for when it's missing
+export const useQueryParams = <Key extends string>(
+  defaults: Record<Key, string>
+) => {
+  const { query } = useRouter();
 
-  // Get current query parameters with defaults applied
-  const getParams = () => {
-    if (!ready) return defaults;
+  const entries = Object.entries<string>(defaults).map(([key, defaultValue]) => [
+    key,
+    getQueryParam({ value: query[key], defaultValue }),
+  ]);
 
-    const result: Record<string, string> = {};
-    const allKeys = new Set([
-      ...Object.keys(router.query),
-      ...Object.keys(defaults),
-    ]);
-
-    allKeys.forEach((keyName) => {
-      result[keyName] = getQueryParam({
-        value: router.query[keyName],
-        defaultValue: defaults[keyName],
-      });
-    });
-
-    return result;
-  };
-
-  const queryParams = getParams();
-
-  const setParam = async (
-    paramKey: string,
-    value: string | null | undefined
-  ) => {
-    if (!ready) return;
-    await setQueryParams({ router, params: { [paramKey]: value } });
-  };
-
-  return [queryParams, { setParam }] as const;
+  return Object.fromEntries(entries) as Record<Key, string>;
 };
 
-// Simplified hook for a single query parameter
-export const useQueryParam = ({
-  key,
-  defaultValue = "",
-  ready = true,
-}: UseQueryParamProps) => {
-  const [params, { setParam }] = useQueryParams({
-    defaults: { [key]: defaultValue },
-    ready,
-  });
+// Read and set a single query parameter
+export const useQueryParam = ({ key, defaultValue }: UseQueryParamProps) => {
+  const router = useRouter();
+  const value = getQueryParam({ value: router.query[key], defaultValue });
 
-  const setValue = async (value: string | null | undefined) => {
-    await setParam(key, value);
-  };
+  const setValue = (newValue: string | null | undefined) =>
+    setQueryParams({ router, params: { [key]: newValue } });
 
-  return [params[key], setValue] as const;
+  return [value, setValue] as const;
 };

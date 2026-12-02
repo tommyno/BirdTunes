@@ -1,7 +1,7 @@
 import { Species } from "types/api";
 
 // Sort species by most recent detection
-export const sortByLatestDetection = (species: Species[]): Species[] => {
+const sortByLatestDetection = (species: Species[]): Species[] => {
   return [...species].sort(
     (a, b) =>
       new Date(b.latestDetectionAt).getTime() -
@@ -10,12 +10,12 @@ export const sortByLatestDetection = (species: Species[]): Species[] => {
 };
 
 // Sort species by total number of detections
-export const sortByObservations = (species: Species[]): Species[] => {
+const sortByObservations = (species: Species[]): Species[] => {
   return [...species].sort((a, b) => b.detections.total - a.detections.total);
 };
 
 // Filter species by search term (matches common name or scientific name)
-export const filterSpeciesBySearch = (
+const filterSpeciesBySearch = (
   species: Species[],
   searchFilter: string
 ): Species[] => {

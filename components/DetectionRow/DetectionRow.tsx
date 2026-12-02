@@ -19,7 +19,6 @@ const PLACEHOLDER_PEAKS: number[] = Array(WAVEFORM_BAR_COUNT).fill(0);
 // isPlaying, isLoading and currentTime describe this row only
 type Props = {
   detection: Detection;
-  locale?: string | null;
   clip?: ClipInfo;
   isCurrent: boolean;
   isPlaying: boolean;
@@ -31,7 +30,6 @@ type Props = {
 
 export const DetectionRow: React.FC<Props> = ({
   detection,
-  locale,
   clip,
   isCurrent,
   isPlaying,
@@ -40,7 +38,7 @@ export const DetectionRow: React.FC<Props> = ({
   onTogglePlay,
   onSeek,
 }) => {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   // Position under the finger while dragging, shown instead of the audio's
   // own position so the waveform follows the finger without lag
   const [scrubTime, setScrubTime] = useState<number | null>(null);

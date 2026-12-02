@@ -3,7 +3,7 @@ import { useRouter } from "next/router";
 
 import { SearchStation } from "types/api";
 import { useTranslation } from "hooks/useTranslation";
-import { getQueryParam } from "hooks/useQueryParams";
+import { useQueryParam } from "hooks/useQueryParams";
 import { useStationSearch } from "hooks/useStationSearch";
 import { buildHref } from "utils/url";
 import { Icon } from "components/Icon";
@@ -13,6 +13,7 @@ import styles from "./StationSearch.module.scss";
 
 export const StationSearch: React.FC = () => {
   const router = useRouter();
+  const [lang] = useQueryParam({ key: "lang" });
   const [inputValue, setInputValue] = useState("");
   // Only true while the input has text
   const [showResults, setShowResults] = useState(false);
@@ -31,7 +32,6 @@ export const StationSearch: React.FC = () => {
   // A regular navigation (like the station links below), so Back returns
   // to the search
   const handleSelectStation = (station: SearchStation) => {
-    const lang = getQueryParam({ value: router.query.lang });
     router.push(buildHref("/", { station: station.id, lang }));
   };
 

@@ -40,7 +40,7 @@ body {
 
 // Full width, so the background reaches the edges on wide screens
 .wrap {
-  padding: var(--spacing-5) max(var(--gap), (100% - 1700px) / 2);
+  padding: var(--spacing-5) var(--page-gutter);
   background-color: var(--color-white);
   flex: 1 0 auto;
   width: 100%;
@@ -54,7 +54,6 @@ body {
 // Fade in image when loaded
 .fade-in-image {
   transition: opacity 0.2s ease;
-  will-change: opacity;
 }
 
 .fade-in-image-remove {
@@ -74,10 +73,6 @@ body {
 
 .color-red {
   color: var(--color-red);
-}
-
-.no-wrap {
-  white-space: nowrap;
 }
 
 .visually-hidden {

@@ -8,14 +8,13 @@ import { LoadingDots } from "components/LoadingDots";
 import styles from "./LastUpdated.module.scss";
 
 type Props = {
-  lang?: string | null;
   isUpdating?: boolean;
 };
 
-export const LastUpdated: React.FC<Props> = ({ lang, isUpdating }) => {
+export const LastUpdated: React.FC<Props> = ({ isUpdating }) => {
   const router = useRouter();
   const [time, setTime] = useState<string>("");
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
 
   // Update time when a fetch completes. Reading the clock has to wait until
   // after hydration, otherwise server and client render different times.
@@ -23,7 +22,7 @@ export const LastUpdated: React.FC<Props> = ({ lang, isUpdating }) => {
     if (isUpdating) return;
 
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setTime(timeDetailedNow(lang));
+    setTime(timeDetailedNow(locale));
   }, [isUpdating]);
 
   return (

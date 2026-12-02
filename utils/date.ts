@@ -33,25 +33,48 @@ const toLocalRecordedDate = (date: string) =>
 export const toIntlLocale = (locale?: string | null) =>
   locale === "no" ? "no" : undefined;
 
+// Building an Intl formatter is slow and the player re-renders its rows many
+// times a second, so keep one formatter per locale
+export const cachePerLocale = <Formatter>(
+  createFormatter: (intlLocale: string | undefined) => Formatter
+) => {
+  const formatters = new Map<string | undefined, Formatter>();
+
+  return (locale?: string | null) => {
+    const intlLocale = toIntlLocale(locale);
+    if (!formatters.has(intlLocale)) {
+      formatters.set(intlLocale, createFormatter(intlLocale));
+    }
+    return formatters.get(intlLocale) as Formatter;
+  };
+};
+
+const getShortDateFormat = cachePerLocale(
+  (intlLocale) =>
+    new Intl.DateTimeFormat(intlLocale, { month: "short", day: "numeric" })
+);
+
+const getTimeFormat = cachePerLocale(
+  (intlLocale) =>
+    new Intl.DateTimeFormat(intlLocale, {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    })
+);
+
 // Ex: 11. sept (use local time, without timezone)
 export const dateShort = (date?: string, locale?: string | null) => {
   if (!date) {
     return;
   }
 
-  return new Intl.DateTimeFormat(toIntlLocale(locale), {
-    month: "short",
-    day: "numeric",
-  }).format(toLocalRecordedDate(date));
+  return getShortDateFormat(locale).format(toLocalRecordedDate(date));
 };
 
 // Ex: 14:20:46 or 2:20:46 PM
 const formatTime = (dateObject: Date, locale?: string | null) =>
-  new Intl.DateTimeFormat(toIntlLocale(locale), {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  }).format(dateObject);
+  getTimeFormat(locale).format(dateObject);
 
 // Ex: 14:20:46 or 2:20:46 PM (use local time, without timezone)
 export const timeDetailed = (date?: string, locale?: string | null) => {

@@ -1,19 +1,20 @@
 import { Html, Head, Main, NextScript } from "next/document";
 
-import { Locale } from "constants/translations";
+import { getQueryParam } from "hooks/useQueryParams";
 
 type Props = {
   __NEXT_DATA__: {
     query: {
-      lang: string;
+      lang?: string | string[];
     };
   };
 };
 
 export default function Document(props: Props) {
-  // Get lang from query params (with fallback to English)
-  const queryLang = props?.__NEXT_DATA__?.query?.lang;
-  const lang: Locale = queryLang ? (queryLang as Locale) : "en";
+  const lang = getQueryParam({
+    value: props.__NEXT_DATA__.query.lang,
+    defaultValue: "en",
+  });
 
   return (
     <Html lang={lang}>

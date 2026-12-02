@@ -7,24 +7,25 @@ import { Icon } from "components/Icon";
 import styles from "./Modal.module.scss";
 
 type Props = {
-  isOpen: boolean;
   onClose: () => void;
   children: React.ReactNode;
 };
 
-export const Modal: React.FC<Props> = ({ isOpen, onClose, children }) => {
+const FOCUSABLE_SELECTOR =
+  'a[href], button, textarea, input, select, [tabindex]:not([tabindex="-1"])';
+
+// Only mounted while open: closing unmounts it
+export const Modal: React.FC<Props> = ({ onClose, children }) => {
   const [isVisible, setIsVisible] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const { t } = useTranslation();
 
-  useBodyFreeze(isOpen);
+  useBodyFreeze();
 
   // Move focus into the dialog, so keyboard and screen reader users land in
   // it, and back to whatever opened it once it closes
   useEffect(() => {
-    if (!isOpen) return;
-
     const previouslyFocused = document.activeElement;
     closeButtonRef.current?.focus({ preventScroll: true });
 
@@ -33,69 +34,49 @@ export const Modal: React.FC<Props> = ({ isOpen, onClose, children }) => {
         previouslyFocused.focus({ preventScroll: true });
       }
     };
-  }, [isOpen]);
+  }, []);
 
+  // Starts hidden for one frame, so the fade-in has something to fade from
   useEffect(() => {
-    setIsVisible(isOpen);
-  }, [isOpen]);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIsVisible(true);
+  }, []);
 
+  // Escape closes, Tab and Shift+Tab stay inside the dialog
   useEffect(() => {
-    const handleEscape = (event: KeyboardEvent) => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();
+        return;
       }
-    };
 
-    if (isOpen) {
-      document.addEventListener("keydown", handleEscape);
-    }
-
-    return () => {
-      document.removeEventListener("keydown", handleEscape);
-    };
-  }, [isOpen, onClose]);
-
-  // Focus trap logic
-  useEffect(() => {
-    const handleTab = (event: KeyboardEvent) => {
       if (event.key !== "Tab") return;
 
-      const focusableElements = modalRef.current?.querySelectorAll(
-        'a[href], button, textarea, input, select, [tabindex]:not([tabindex="-1"])'
-      ) as NodeListOf<HTMLElement>;
-
+      const focusableElements =
+        modalRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
       if (!focusableElements || focusableElements.length === 0) return;
 
       const firstElement = focusableElements[0];
       const lastElement = focusableElements[focusableElements.length - 1];
 
       if (event.shiftKey && document.activeElement === firstElement) {
-        // Shift + Tab: Move focus to the last element if at the first
         lastElement.focus();
         event.preventDefault();
       } else if (!event.shiftKey && document.activeElement === lastElement) {
-        // Tab: Move focus to the first element if at the last
         firstElement.focus();
         event.preventDefault();
       }
     };
 
-    if (isOpen) {
-      document.addEventListener("keydown", handleTab);
-    }
-
-    return () => {
-      document.removeEventListener("keydown", handleTab);
-    };
-  }, [isOpen]);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
 
   const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) {
       onClose();
     }
   };
-
-  if (!isOpen && !isVisible) return null;
 
   const overlayClass = classNames(
     styles.overlay,

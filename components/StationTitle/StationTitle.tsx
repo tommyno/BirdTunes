@@ -15,8 +15,8 @@ import styles from "./StationTitle.module.scss";
 type Props = {
   speciesData?: Species[];
   speciesError?: Error | null;
-  stationId?: string | null;
-  stationName?: string | null;
+  stationId: string;
+  stationName?: string;
   isLoadingSpecies?: boolean;
 };
 
@@ -37,7 +37,7 @@ export const StationTitle: React.FC<Props> = ({
     0,
   );
 
-  const displayName = cleanStationName(stationName ?? undefined) || t("loading");
+  const displayName = cleanStationName(stationName) || t("loading");
 
   const handleShare = async () => {
     const url = window.location.href;
@@ -95,8 +95,9 @@ export const StationTitle: React.FC<Props> = ({
           </button>
 
           <FavouriteButton
-            stationId={stationId || ""}
+            stationId={stationId}
             stationName={displayName}
+            className={styles.iconButton}
           />
         </div>
       )}

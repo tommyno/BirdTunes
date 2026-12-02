@@ -20,7 +20,7 @@ export const useCachedSWR = <T>({ cacheKey, url, fetcher }: Props<T>) => {
     isLoading,
     error,
   } = useSWR<T>(url, fetcher, {
-    onSuccess: (data) => setItem(cacheKey, JSON.stringify(data)),
+    onSuccess: (data) => setItem(cacheKey, data),
   });
 
   return {

@@ -7,7 +7,9 @@ import { useTranslation } from "hooks/useTranslation";
 import { useModalAudioPlayer } from "hooks/useModalAudioPlayer";
 import { getEncyclopediaUrl } from "utils/encyclopedia";
 import { fetcher } from "utils/fetcher";
+import { classNames } from "utils/classNames";
 import { formatNumber } from "utils/number";
+import { ExternalLink } from "components/ExternalLink";
 import { Modal } from "components/Modal";
 import { Spinner } from "components/Spinner";
 import { DetectionRow } from "components/DetectionRow";
@@ -19,11 +21,10 @@ type DetectionsResponse = {
 
 type Props = {
   data: BirdModalData;
-  isOpen: boolean;
   onClose: () => void;
 };
 
-export const BirdModal: React.FC<Props> = ({ data: bird, isOpen, onClose }) => {
+export const BirdModal: React.FC<Props> = ({ data: bird, onClose }) => {
   const { t, locale } = useTranslation();
 
   const encyclopediaUrl = getEncyclopediaUrl({
@@ -32,10 +33,7 @@ export const BirdModal: React.FC<Props> = ({ data: bird, isOpen, onClose }) => {
     lang: locale,
   });
 
-  const shouldFetch = bird.id && bird.stationId && bird.lang;
-  const detectionsUrl = shouldFetch
-    ? `${API_BASE_URL}/stations/${bird.stationId}/detections?limit=5&speciesId=${bird.id}&locale=${bird.lang}&order=desc`
-    : null;
+  const detectionsUrl = `${API_BASE_URL}/stations/${bird.stationId}/detections?limit=5&speciesId=${bird.id}&locale=${locale}&order=desc`;
 
   const {
     data: detectionsData,
@@ -63,7 +61,7 @@ export const BirdModal: React.FC<Props> = ({ data: bird, isOpen, onClose }) => {
   } = useModalAudioPlayer();
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
+    <Modal onClose={onClose}>
       <div className={styles.content}>
         <img
           src={bird.imageUrl}
@@ -78,19 +76,17 @@ export const BirdModal: React.FC<Props> = ({ data: bird, isOpen, onClose }) => {
           <h2 className={styles.title}>{bird.commonName}</h2>
 
           <div className={styles.facts}>
-            <a
+            <ExternalLink
               href={encyclopediaUrl}
-              target="_blank"
-              rel="noreferrer"
               title={t("wikiTitle")}
-              className={styles.scientificName}
+              className={classNames("link", styles.scientificName)}
             >
               {bird.scientificName}
-            </a>
+            </ExternalLink>
 
             <span>
               <strong>
-                {formatNumber(bird.detections.total, bird.lang)}
+                {formatNumber(bird.detections.total, locale)}
               </strong>{" "}
               {t("detections")}
             </span>
@@ -111,7 +107,6 @@ export const BirdModal: React.FC<Props> = ({ data: bird, isOpen, onClose }) => {
               <DetectionRow
                 key={detection.id}
                 detection={detection}
-                locale={bird.lang}
                 clip={clips[detection.id]}
                 isCurrent={isCurrent}
                 isPlaying={isCurrent && isPlaying}

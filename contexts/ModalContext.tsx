@@ -1,11 +1,10 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useMemo, useState } from "react";
 
 import { BirdModalData } from "types/birdModal";
 import { BirdModal } from "components/BirdModal";
 
 type ModalContextType = {
   openBirdModal: (bird: BirdModalData) => void;
-  closeModal: () => void;
 };
 
 const ModalContext = createContext<ModalContextType | undefined>(undefined);
@@ -17,18 +16,15 @@ type Props = {
 export const ModalProvider: React.FC<Props> = ({ children }) => {
   const [bird, setBird] = useState<BirdModalData | null>(null);
 
-  const openBirdModal = (birdData: BirdModalData) => {
-    setBird(birdData);
-  };
+  // Stable, so opening or closing the modal doesn't re-render every bird card
+  const value = useMemo(() => ({ openBirdModal: setBird }), []);
 
-  const closeModal = () => {
-    setBird(null);
-  };
+  const handleClose = () => setBird(null);
 
   return (
-    <ModalContext.Provider value={{ openBirdModal, closeModal }}>
+    <ModalContext.Provider value={value}>
       {children}
-      {bird && <BirdModal data={bird} isOpen onClose={closeModal} />}
+      {bird && <BirdModal data={bird} onClose={handleClose} />}
     </ModalContext.Provider>
   );
 };

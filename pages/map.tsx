@@ -1,10 +1,10 @@
-import Head from "next/head";
 import dynamic from "next/dynamic";
 
 import { STATIONS_URL } from "constants/stations";
 import { useTranslation } from "hooks/useTranslation";
 import { getPageTitle } from "utils/species";
 import { Header } from "components/Header";
+import { PageHead } from "components/PageHead";
 
 // MapLibre needs the browser, so skip server-side rendering
 const StationMap = dynamic(
@@ -18,12 +18,7 @@ export default function Map() {
 
   return (
     <>
-      <Head>
-        <title>{title}</title>
-        <meta name="description" content={t("pageDescription")} />
-        <meta name="og:title" content={title} />
-        <meta name="og:description" content={t("pageDescription")} />
-        <meta property="og:image" content="/open-graph-share.png" />
+      <PageHead title={title}>
         {/* Open the tile server connection while the map chunk downloads */}
         <link
           rel="preconnect"
@@ -38,7 +33,7 @@ export default function Map() {
           as="fetch"
           crossOrigin="anonymous"
         />
-      </Head>
+      </PageHead>
 
       <Header />
 

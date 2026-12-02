@@ -11,24 +11,7 @@ import { ClipInfo } from "types/audio";
 // wouldn't change what the waveform shows
 const CURRENT_TIME_PRECISION_SECONDS = 0.1;
 
-type UseModalAudioPlayerReturn = {
-  currentDetection: Detection | null;
-  isPlaying: boolean;
-  isLoading: boolean;
-  currentTime: number;
-  clips: Record<number, ClipInfo>;
-  playDetection: (detection: Detection) => void;
-  seek: (time: number) => void;
-  audioRef: React.RefObject<HTMLAudioElement | null>;
-  handleAudioPlay: () => void;
-  handleAudioPause: () => void;
-  handleAudioEnded: () => void;
-  handleAudioLoadedMetadata: () => void;
-  handleAudioSeeked: () => void;
-  handleAudioError: () => void;
-};
-
-export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
+export const useModalAudioPlayer = () => {
   const [currentDetection, setCurrentDetection] = useState<Detection | null>(
     null
   );
@@ -41,7 +24,6 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
     null
   );
   const blobUrlRef = useRef<string | null>(null);
-  const currentDetectionIdRef = useRef<number | null>(null);
   // Counts downloads started by taps. Read after awaits, so only the latest
   // one is played: a slow response for an earlier tap, also on the same row
   // (A, B, then A again), doesn't replace the clip the user tapped last.
@@ -52,6 +34,13 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
       URL.revokeObjectURL(blobUrlRef.current);
       blobUrlRef.current = null;
     }
+  };
+
+  // Stop the current clip and free its file
+  const unloadAudio = (audio: HTMLAudioElement) => {
+    audio.pause();
+    audio.src = "";
+    revokeBlobUrl();
   };
 
   // Follow the playback position every frame while playing, so the waveform
@@ -77,27 +66,27 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
 
   // Back to no clip selected; the next tap on any row loads its file again
   const resetPlayback = () => {
-    currentDetectionIdRef.current = null;
     latestRequestIdRef.current++;
     setCurrentDetection(null);
     setIsPlaying(false);
     setIsLoading(false);
     setCurrentTime(0);
     if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.src = "";
+      unloadAudio(audioRef.current);
     }
-    revokeBlobUrl();
   };
 
   // The modal unmounts when it closes. Stop playback and release the audio
   // context, since each open creates a new audio element and context.
+  // A download still in flight is no longer wanted, so it won't be played.
   // The element is captured here because React clears audioRef before
   // this cleanup runs.
   useEffect(() => {
     const audio = audioRef.current;
+    const requestIds = latestRequestIdRef;
 
     return () => {
+      requestIds.current++;
       audio?.pause();
       revokeBlobUrl();
       processorRef.current?.context.close();
@@ -143,12 +132,8 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
       return;
     }
 
-    // Clean up previous playback
-    audio.pause();
-    audio.src = "";
-    revokeBlobUrl();
+    unloadAudio(audio);
 
-    currentDetectionIdRef.current = detection.id;
     const requestId = ++latestRequestIdRef.current;
     setCurrentDetection(detection);
     setCurrentTime(0);
@@ -260,8 +245,8 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
   // buffer to read the duration from
   const handleAudioLoadedMetadata = () => {
     const audio = audioRef.current;
-    const detectionId = currentDetectionIdRef.current;
-    if (!audio || detectionId === null || !Number.isFinite(audio.duration)) {
+    const detectionId = currentDetection?.id;
+    if (!audio || detectionId === undefined || !Number.isFinite(audio.duration)) {
       return;
     }
 

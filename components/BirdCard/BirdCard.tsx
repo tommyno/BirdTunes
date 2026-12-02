@@ -14,7 +14,7 @@ type Props = {
 
 export const BirdCard: React.FC<Props> = ({ data }) => {
   const { openBirdModal } = useModal();
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
 
   const handleClick = () => {
     openBirdModal(data);
@@ -53,7 +53,7 @@ export const BirdCard: React.FC<Props> = ({ data }) => {
 
         <div className={styles.observations}>
           <Icon name="sound" className={styles.soundIcon} />
-          {formatNumber(data.detections.total, data.lang)}
+          {formatNumber(data.detections.total, locale)}
         </div>
       </div>
 
