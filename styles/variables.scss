@@ -48,9 +48,19 @@
   --spacing-11: 120px;
 
   // Gaps and gutters. The page gutter keeps content within 1700px on wide
-  // screens; header, footer and .wrap share it so their edges line up
+  // screens; header, footer and .wrap share it so their edges line up. Slim
+  // on mobile, a bit wider on tablets, widest on desktop
   --gap: var(--spacing-3);
-  --page-gutter: max(var(--gap), (100% - 1700px) / 2);
+  --page-gutter-min: var(--gap);
+  --page-gutter: max(var(--page-gutter-min), (100% - 1700px) / 2);
+
+  @media (min-width: 601px) {
+    --page-gutter-min: var(--spacing-4);
+  }
+
+  @media (min-width: 1000px) {
+    --page-gutter-min: var(--spacing-5);
+  }
 
   // Border: soft, rounded corners. Small for buttons and fields, large for
   // photos, panels and the page itself
