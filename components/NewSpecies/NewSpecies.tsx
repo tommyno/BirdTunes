@@ -1,7 +1,8 @@
 import React from "react";
-import styles from "./NewSpecies.module.scss";
+
 import { Species } from "types/api";
 import { useTranslation } from "hooks/useTranslation";
+import styles from "./NewSpecies.module.scss";
 
 type Props = {
   cachedSpecies: Species[];

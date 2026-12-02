@@ -8,7 +8,8 @@ export const timeAgo = (date: string, t: (key: TranslationKey) => string) => {
   const dateObject = new Date(date);
 
   const now = new Date();
-  const diff = now.getTime() - dateObject.getTime();
+  // A station clock that runs fast can report detections from the future
+  const diff = Math.max(0, now.getTime() - dateObject.getTime());
 
   const minutes = Math.floor(diff / (1000 * 60));
   const hours = Math.floor(diff / (1000 * 60 * 60));
@@ -23,8 +24,10 @@ export const timeAgo = (date: string, t: (key: TranslationKey) => string) => {
   }
 };
 
-// Remove timezone (to use the local recorded time without converting to UTC)
-const toLocalRecordedDate = (date: string) => new Date(date.split(/[+]/)[0]);
+// Remove the UTC offset (+02:00, -05:00 or Z), so the time shows as it was
+// at the station instead of being converted to the viewer's time zone
+const toLocalRecordedDate = (date: string) =>
+  new Date(date.replace(/([+-]\d{2}:?\d{2}|Z)$/, ""));
 
 // undefined = use the browser's default locale, except for Norwegian
 export const toIntlLocale = (locale?: string | null) =>

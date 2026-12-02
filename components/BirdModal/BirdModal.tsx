@@ -5,6 +5,7 @@ import { Detection } from "types/api";
 import { BirdModalData } from "types/birdModal";
 import { useTranslation } from "hooks/useTranslation";
 import { useModalAudioPlayer } from "hooks/useModalAudioPlayer";
+import { getEncyclopediaUrl } from "utils/encyclopedia";
 import { fetcher } from "utils/fetcher";
 import { formatNumber } from "utils/number";
 import { Modal } from "components/Modal";
@@ -23,7 +24,13 @@ type Props = {
 };
 
 export const BirdModal: React.FC<Props> = ({ data: bird, isOpen, onClose }) => {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+
+  const encyclopediaUrl = getEncyclopediaUrl({
+    commonName: bird.commonName,
+    scientificName: bird.scientificName,
+    lang: locale,
+  });
 
   const shouldFetch = bird.id && bird.stationId && bird.lang;
   const detectionsUrl = shouldFetch
@@ -72,7 +79,7 @@ export const BirdModal: React.FC<Props> = ({ data: bird, isOpen, onClose }) => {
 
           <div className={styles.facts}>
             <a
-              href={`${t("wikiUrl")}/${bird.commonName.toLowerCase()}`}
+              href={encyclopediaUrl}
               target="_blank"
               rel="noreferrer"
               title={t("wikiTitle")}

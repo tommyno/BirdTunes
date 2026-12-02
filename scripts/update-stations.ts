@@ -66,13 +66,16 @@ const fetchAllStations = async (): Promise<GraphQLStationNode[]> => {
     console.log(`Fetched ${allNodes.length} stations`);
 
     if (!stations.pageInfo.hasNextPage || !stations.pageInfo.endCursor) {
-      break;
+      return allNodes;
     }
 
     cursor = stations.pageInfo.endCursor;
   }
 
-  return allNodes;
+  // Fail instead of shipping a map that silently misses stations
+  throw new Error(
+    `Error: more than ${MAX_PAGES * PAGE_SIZE} stations, raise MAX_PAGES`
+  );
 };
 
 // Compact tuple format to keep the file small. Stations without coordinates

@@ -49,12 +49,6 @@ export const translations = {
     no: "Pause",
     sv: "Pausa",
   },
-  wikiUrl: {
-    en: "https://en.wikipedia.org/wiki",
-    de: "https://de.wikipedia.org/wiki",
-    no: "https://snl.no",
-    sv: "https://sv.wikipedia.org/wiki",
-  },
   wikiTitle: {
     en: "Go to Wikipedia",
     de: "Zu Wikipedia gehen",

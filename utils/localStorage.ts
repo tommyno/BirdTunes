@@ -1,5 +1,17 @@
+// localStorage can be full, or blocked entirely (e.g. Safari with site data
+// blocked), and then every call throws. It is only used as a cache and for
+// preferences, so the app keeps working without it.
+
+const removeItem = (key: string) => {
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // Nothing to clean up when storage is unavailable
+  }
+};
+
 // Read a JSON value from localStorage. Returns null on the server and when
-// the stored value is missing or corrupted.
+// the stored value is missing, corrupted or can't be read.
 export const getItem = <T>(key: string): T | null => {
   if (typeof window === "undefined") return null;
 
@@ -7,14 +19,19 @@ export const getItem = <T>(key: string): T | null => {
     const stored = window.localStorage.getItem(key);
     return stored ? JSON.parse(stored) : null;
   } catch {
-    window.localStorage.removeItem(key);
+    removeItem(key);
     return null;
   }
 };
 
-// Write a string value to localStorage
+// Write a string value to localStorage. Skipped when storage is full or
+// blocked.
 export const setItem = (key: string, value: string) => {
   if (typeof window === "undefined") return;
 
-  window.localStorage.setItem(key, value);
+  try {
+    window.localStorage.setItem(key, value);
+  } catch (error) {
+    console.warn(`[storage] Could not save "${key}":`, error);
+  }
 };

@@ -41,9 +41,11 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
     null
   );
   const blobUrlRef = useRef<string | null>(null);
-  // Read after awaits, so a slow response for an earlier tap doesn't replace
-  // the clip the user tapped last
   const currentDetectionIdRef = useRef<number | null>(null);
+  // Counts downloads started by taps. Read after awaits, so only the latest
+  // one is played: a slow response for an earlier tap, also on the same row
+  // (A, B, then A again), doesn't replace the clip the user tapped last.
+  const latestRequestIdRef = useRef(0);
 
   const revokeBlobUrl = () => {
     if (blobUrlRef.current) {
@@ -76,6 +78,7 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
   // Back to no clip selected; the next tap on any row loads its file again
   const resetPlayback = () => {
     currentDetectionIdRef.current = null;
+    latestRequestIdRef.current++;
     setCurrentDetection(null);
     setIsPlaying(false);
     setIsLoading(false);
@@ -146,6 +149,7 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
     revokeBlobUrl();
 
     currentDetectionIdRef.current = detection.id;
+    const requestId = ++latestRequestIdRef.current;
     setCurrentDetection(detection);
     setCurrentTime(0);
     setIsLoading(true);
@@ -156,7 +160,7 @@ export const useModalAudioPlayer = (): UseModalAudioPlayerReturn => {
       processorRef.current = createAudioProcessor(audio);
     }
     const processor = processorRef.current;
-    const isStillWanted = () => currentDetectionIdRef.current === detection.id;
+    const isStillWanted = () => latestRequestIdRef.current === requestId;
 
     // Plays the downloaded file, so the audio element doesn't download it again
     const playFromBytes = (bytes: ArrayBuffer, type: string) => {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 
 import { useTranslation } from "hooks/useTranslation";
 import { useQueryParam } from "hooks/useQueryParams";
@@ -12,12 +12,9 @@ export const Search: React.FC = () => {
     key: "search",
     defaultValue: "",
   });
-  const [inputValue, setInputValue] = useState("");
-
-  // Sync input value with query param
-  useEffect(() => {
-    setInputValue(searchValue);
-  }, [searchValue]);
+  // Starts from the url, then the input leads. Copying every url update back
+  // would undo keystrokes typed while an earlier update was still on its way.
+  const [inputValue, setInputValue] = useState(searchValue);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;

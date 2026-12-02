@@ -1,5 +1,6 @@
-import { Locale } from "constants/translations";
 import { Html, Head, Main, NextScript } from "next/document";
+
+import { Locale } from "constants/translations";
 
 type Props = {
   __NEXT_DATA__: {

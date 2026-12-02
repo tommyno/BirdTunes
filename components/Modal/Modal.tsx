@@ -15,9 +15,25 @@ type Props = {
 export const Modal: React.FC<Props> = ({ isOpen, onClose, children }) => {
   const [isVisible, setIsVisible] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const { t } = useTranslation();
 
   useBodyFreeze(isOpen);
+
+  // Move focus into the dialog, so keyboard and screen reader users land in
+  // it, and back to whatever opened it once it closes
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previouslyFocused = document.activeElement;
+    closeButtonRef.current?.focus({ preventScroll: true });
+
+    return () => {
+      if (previouslyFocused instanceof HTMLElement) {
+        previouslyFocused.focus({ preventScroll: true });
+      }
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     setIsVisible(isOpen);
@@ -95,6 +111,7 @@ export const Modal: React.FC<Props> = ({ isOpen, onClose, children }) => {
     >
       <div className={styles.wrap} ref={modalRef} tabIndex={-1}>
         <button
+          ref={closeButtonRef}
           className={styles.closeButton}
           onClick={onClose}
           aria-label={t("closeWindow")}
