@@ -45,7 +45,7 @@ body {
   position: relative;
   z-index: 1;
   margin: calc(-1 * var(--border-radius-large)) 0;
-  padding: var(--spacing-5) var(--page-gutter);
+  padding: var(--spacing-5) var(--page-gutter) var(--spacing-8);
   border-radius: var(--border-radius-large);
   background-color: var(--color-white);
   flex: 1 0 auto;
