@@ -42,6 +42,9 @@
 .scientificName {
   font-style: italic;
   color: var(--color-green);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 .detectionsTitle {

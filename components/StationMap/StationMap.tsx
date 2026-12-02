@@ -128,7 +128,7 @@ const openStationPopup = (
 
   const stationLink = document.createElement("a");
   stationLink.href = buildHref("/", { station: id, lang: currentLang });
-  stationLink.className = `link ${styles.popupLink}`;
+  stationLink.className = styles.popupLink;
 
   const stationId = document.createElement("span");
   stationId.className = styles.popupId;

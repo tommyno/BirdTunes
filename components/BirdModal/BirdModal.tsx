@@ -7,7 +7,6 @@ import { useTranslation } from "hooks/useTranslation";
 import { useModalAudioPlayer } from "hooks/useModalAudioPlayer";
 import { getEncyclopediaUrl } from "utils/encyclopedia";
 import { fetcher } from "utils/fetcher";
-import { classNames } from "utils/classNames";
 import { formatNumber } from "utils/number";
 import { ExternalLink } from "components/ExternalLink";
 import { Modal } from "components/Modal";
@@ -79,7 +78,7 @@ export const BirdModal: React.FC<Props> = ({ data: bird, onClose }) => {
             <ExternalLink
               href={encyclopediaUrl}
               title={t("wikiTitle")}
-              className={classNames("link", styles.scientificName)}
+              className={styles.scientificName}
             >
               {bird.scientificName}
             </ExternalLink>
