@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 
 import { useTranslation } from "hooks/useTranslation";
 import { timeDetailedNow } from "utils/date";
+import { Icon } from "components/Icon";
 import { LoadingDots } from "components/LoadingDots";
 import styles from "./LastUpdated.module.scss";
 
@@ -31,9 +32,10 @@ export const LastUpdated: React.FC<Props> = ({ lang, isUpdating }) => {
         <button
           className={styles.button}
           title={t("toTop")}
+          aria-label={t("toTop")}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          <img src="/icons/arrow-up.svg" alt={t("toTop")} />
+          <Icon name="arrowUp" />
         </button>
 
         <p className={styles.lastUpdatedText}>
@@ -49,11 +51,11 @@ export const LastUpdated: React.FC<Props> = ({ lang, isUpdating }) => {
         <button
           className={styles.button}
           title={t("refresh")}
+          aria-label={t("refresh")}
           onClick={() => router.reload()}
         >
-          <img
-            src="/icons/refresh.svg"
-            alt={t("refresh")}
+          <Icon
+            name="refresh"
             className={isUpdating ? styles.spinning : undefined}
           />
         </button>

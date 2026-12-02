@@ -25,8 +25,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 
 // Map paint values can't read CSS variables, so the palette from
 // styles/variables.scss is repeated here
-const COLOR_FORREST = "#314023";
-const COLOR_PIN_GREEN = "#5f7e44";
+const COLOR_GREEN = "#12432f";
 const COLOR_WHITE = "#ffffff";
 
 // Station pin size in CSS pixels; the SVG rasterizes at 2x for retina
@@ -37,7 +36,7 @@ const PIN_HEIGHT = 38;
 // bottom so it points at the station coordinate
 const pinSvg = () =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${PIN_WIDTH * 2}" height="${PIN_HEIGHT * 2}" viewBox="0 0 ${PIN_WIDTH} ${PIN_HEIGHT}">` +
-  `<path d="M15 37 C12 31 2 23 2 14 A13 13 0 1 1 28 14 C28 23 18 31 15 37 Z" fill="${COLOR_PIN_GREEN}" stroke="${COLOR_WHITE}" stroke-width="2"/>` +
+  `<path d="M15 37 C12 31 2 23 2 14 A13 13 0 1 1 28 14 C28 23 18 31 15 37 Z" fill="${COLOR_GREEN}" stroke="${COLOR_WHITE}" stroke-width="2"/>` +
   `<circle cx="15" cy="14" r="5" fill="${COLOR_WHITE}"/>` +
   `</svg>`;
 
@@ -80,7 +79,7 @@ const CLUSTER_LAYER: AddLayerObject = {
   source: "stations",
   filter: ["has", "point_count"],
   paint: {
-    "circle-color": COLOR_FORREST,
+    "circle-color": COLOR_GREEN,
     "circle-opacity": 0.85,
     "circle-radius": ["step", ["get", "point_count"], 16, 100, 22, 1000, 28],
     "circle-stroke-width": 2,
@@ -140,6 +139,8 @@ const openStationPopup = (
   new Popup({
     offset: POPUP_OFFSET,
     closeButton: false,
+    // Focusing the link draws a focus ring around it, also after a tap
+    focusAfterOpen: false,
     className: styles.popup,
   })
     .setLngLat(coordinates)

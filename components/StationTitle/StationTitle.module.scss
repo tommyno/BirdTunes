@@ -1,44 +1,92 @@
 .wrap {
-  margin: var(--spacing-5) 0;
-  position: relative;
   text-align: center;
 }
 
 .title {
-  font-size: 1.5rem;
-  text-wrap: balance;
-  line-height: 1.1;
-  font-weight: bold;
-  margin-bottom: var(--spacing-2);
+  font-size: var(--text-title);
 }
 
+// Padded and pulled back up, so it's easy to tap without taking more room
 .titleButton {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-1);
+  gap: var(--spacing-2);
+  margin: calc(-1 * var(--spacing-1)) 0;
+  padding: var(--spacing-1) 0;
+  border-radius: var(--border-radius);
+  line-height: inherit;
+  overflow-wrap: anywhere;
+
+  // As wide as the arrow and its gap, so the name itself is centered
+  @media (min-width: 601px) {
+    padding-left: var(--spacing-6);
+  }
+}
+
+.expandIcon {
+  width: 24px;
+  height: 24px;
+  color: var(--color-green);
+  transition: transform 0.15s ease;
+
+  &.-expanded {
+    transform: rotate(180deg);
+  }
 }
 
 .iconWrap {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-3);
   justify-content: center;
-  margin: var(--spacing-4) 0;
+  gap: var(--spacing-2);
+  margin: var(--spacing-3) 0;
 }
 
 .iconButton {
   display: flex;
   align-items: center;
   gap: var(--spacing-1);
-  padding: var(--spacing-1) var(--spacing-2);
+  min-height: var(--spacing-6);
+  padding: 0 var(--spacing-2);
   border-radius: var(--border-radius);
-  background-color: var(--color-winter);
+  background-color: var(--color-lichen);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
 
-  &:hover {
-    filter: brightness(0.9);
+  > svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-lichen-dark);
+    }
   }
 }
 
-.icon {
-  width: 24px;
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 var(--spacing-5);
+  margin-top: var(--spacing-2);
+  font-size: var(--text-base);
+  line-height: 1.2;
+  color: var(--color-gray);
+
+  strong {
+    font-size: 1.25em;
+    color: var(--color-charcoal);
+  }
+
+  @media (max-width: 600px) {
+    column-gap: var(--spacing-4);
+
+    strong {
+      font-size: inherit;
+    }
+  }
 }

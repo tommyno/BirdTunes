@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 
 import { useTranslation } from "hooks/useTranslation";
 import { useQueryParam } from "hooks/useQueryParams";
+import { Icon } from "components/Icon";
 import { Input } from "components/Input";
 import styles from "./Search.module.scss";
 
@@ -39,8 +40,12 @@ export const Search: React.FC = () => {
       />
 
       {inputValue && (
-        <button onClick={handleClear} className={styles.button}>
-          <img src="/icons/close.svg" alt={t("clearSearch")} />
+        <button
+          onClick={handleClear}
+          className={styles.button}
+          aria-label={t("clearSearch")}
+        >
+          <Icon name="close" />
         </button>
       )}
     </div>

@@ -1,60 +1,69 @@
-.wrap {
-  text-align: center;
+.card {
+  border-radius: var(--border-radius);
+  cursor: pointer;
 
+  @media (hover: hover) {
+    &:hover img {
+      transform: scale(1.04);
+    }
+  }
 }
 
 .imageWrap {
-  border-radius: var(--border-radius);
-  overflow: hidden;
   position: relative;
 }
 
-.image {
-  margin: 0 auto;
+.photo {
+  overflow: hidden;
+  border-radius: var(--border-radius);
+  background-color: var(--color-lichen-dark);
+
+  img {
+    width: 100%;
+    transition: opacity 0.2s ease, transform 0.3s ease;
+  }
 }
 
+// Looks cut out of the photo's corner. Lies on top of the photo and goes a
+// pixel outside it, so the photo's edge doesn't show
 .observations {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: var(--spacing-1);
-  padding: var(--spacing-1) var(--spacing-2);
-  font-size: 0.875rem;
+  padding: var(--spacing-1) var(--spacing-1) 0 var(--spacing-2);
   position: absolute;
   bottom: -1px;
   right: -1px;
+  border-top-left-radius: var(--border-radius-large);
   background: var(--color-white);
-  border-top-left-radius: var(--border-radius);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+}
+
+.soundIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-green);
 }
 
 .title {
-  margin: var(--spacing-2) 0 var(--spacing-1);
-  font-size: 1.8rem;
+  margin-top: var(--spacing-2);
+  font-size: 1.25rem;
   hyphens: auto;
-  word-break: break-word;
-  font-weight: 600;
+  overflow-wrap: anywhere;
 
-
-  @media (max-width: 1000px) {
+  @media (min-width: 600px) {
     font-size: 1.4rem;
   }
 
-  @media (max-width: 600px) {
-    font-size: 1.2rem;
-  }
-}
-
-.card {
-  cursor: pointer;
-  transition: transform 0.2s ease;
-
-  &:hover {
-    transform: translateY(-2px);
+  @media (min-width: 1000px) {
+    font-size: 1.75rem;
   }
 }
 
 .heardFor {
-  @media (max-width: 600px) {
-    font-size: 0.9rem;
-  }
+  font-size: var(--text-small);
+  line-height: 1.3;
+  color: var(--color-gray);
 }

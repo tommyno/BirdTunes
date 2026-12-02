@@ -1,0 +1,6 @@
+// :where keeps this easy to override from the component using the icon
+:where(.icon) {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}

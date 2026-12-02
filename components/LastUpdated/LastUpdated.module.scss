@@ -1,6 +1,8 @@
 .wrap {
   position: sticky;
   bottom: var(--spacing-4);
+  // Only the bar itself takes taps, not the space beside it
+  pointer-events: none;
 
   // Avoid content being hidden behind the home indicator when in standalone mode (iOS)
   @media all and (display-mode: standalone) {
@@ -12,31 +14,30 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-1);
   width: max-content;
   margin: 0 auto;
-  padding: 0 var(--spacing-1);
+  border-radius: var(--border-radius-large);
   background-color: var(--color-white);
-  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  pointer-events: auto;
 }
 
 .button {
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
+  width: var(--control-height);
+  height: var(--control-height);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-2);
-
-  img {
-    width: 100%;
-  }
+  border-radius: var(--border-radius-large);
+  color: var(--color-green);
 }
 
 .lastUpdatedText {
   white-space: nowrap;
   flex-shrink: 0;
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
 }
 
 @keyframes spin {

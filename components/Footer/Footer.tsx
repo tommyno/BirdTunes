@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { useQueryParam } from "hooks/useQueryParams";
 import { buildHref } from "utils/url";
+import { Icon } from "components/Icon";
 import styles from "./Footer.module.scss";
 
 export const Footer: React.FC = () => {
@@ -15,10 +16,12 @@ export const Footer: React.FC = () => {
       </p>
       <a
         href="https://github.com/tommyno/birdtunes"
-        className="link"
+        className={styles.github}
         target="_blank"
+        rel="noopener noreferrer"
       >
-        Github ↗
+        Github
+        <Icon name="arrowUpRight" />
       </a>
     </div>
   );

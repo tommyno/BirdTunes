@@ -6,9 +6,9 @@ import { BirdModalData } from "types/birdModal";
 import { useTranslation } from "hooks/useTranslation";
 import { useModalAudioPlayer } from "hooks/useModalAudioPlayer";
 import { fetcher } from "utils/fetcher";
+import { formatNumber } from "utils/number";
 import { Modal } from "components/Modal";
 import { Spinner } from "components/Spinner";
-import { Block } from "components/Block";
 import { DetectionRow } from "components/DetectionRow";
 import styles from "./BirdModal.module.scss";
 
@@ -67,34 +67,31 @@ export const BirdModal: React.FC<Props> = ({ data: bird, isOpen, onClose }) => {
           height={400}
         />
 
-        <div className={styles.header}>
-          <h2>{bird.commonName}</h2>
+        <div className={styles.details}>
+          <h2 className={styles.title}>{bird.commonName}</h2>
 
-          <p className="color-muted">
-            <em>
-              <a
-                href={`${t("wikiUrl")}/${bird.commonName.toLowerCase()}`}
-                target="_blank"
-                rel="noreferrer"
-                title={t("wikiTitle")}
-                className="link"
-              >
-                {bird.scientificName}
-              </a>
-            </em>
-          </p>
+          <div className={styles.facts}>
+            <a
+              href={`${t("wikiUrl")}/${bird.commonName.toLowerCase()}`}
+              target="_blank"
+              rel="noreferrer"
+              title={t("wikiTitle")}
+              className={styles.scientificName}
+            >
+              {bird.scientificName}
+            </a>
 
-          <p>
-            {bird.detections.total} {t("detections")}
-          </p>
-        </div>
+            <span>
+              <strong>
+                {formatNumber(bird.detections.total, bird.lang)}
+              </strong>{" "}
+              {t("detections")}
+            </span>
+          </div>
 
-        <div className={styles.detections}>
-          <Block bottom="3">
-            <h2 className="h4">
-              {t("last")} {detections?.length} {t("detections")}
-            </h2>
-          </Block>
+          <h3 className={styles.detectionsTitle}>
+            {t("last")} {detections?.length} {t("detections")}
+          </h3>
 
           {isLoading && <Spinner />}
 

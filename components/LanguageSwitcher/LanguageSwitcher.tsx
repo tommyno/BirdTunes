@@ -3,6 +3,8 @@ import { useRouter } from "next/router";
 
 import { getQueryParam, setQueryParams } from "hooks/useQueryParams";
 import { storeLanguage } from "hooks/useRestoreLanguage";
+import { useTranslation } from "hooks/useTranslation";
+import { Icon } from "components/Icon";
 import styles from "./LanguageSwitcher.module.scss";
 
 // This list is identical to Birdweather's language list
@@ -38,6 +40,7 @@ const languages = [
 
 export const LanguageSwitcher = () => {
   const router = useRouter();
+  const { t } = useTranslation();
   const currentLang = getQueryParam({
     value: router.query.lang,
     defaultValue: "en",
@@ -54,12 +57,23 @@ export const LanguageSwitcher = () => {
     await setQueryParams({ router, params: { lang: newLang } });
   };
 
+  const currentName = languages.find(({ code }) => code === currentLang)?.name;
+
+  // The select lies invisible on top of the name. On its own, Safari makes it
+  // as wide as the longest language
   return (
     <div className={styles.wrap}>
+      <Icon name="globe" className={styles.globe} />
+      <span className={styles.name} aria-hidden="true">
+        {currentName ?? currentLang}
+      </span>
+      <Icon name="chevronDown" className={styles.chevron} />
+
       <select
         value={currentLang}
         onChange={handleLanguageChange}
         className={styles.select}
+        aria-label={t("language")}
       >
         {languages.map((lang, index) => (
           <Fragment key={lang.code}>

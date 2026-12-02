@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "hooks/useTranslation";
 import { useBodyFreeze } from "hooks/useBodyFreeze";
 import { classNames } from "utils/classNames";
+import { Icon } from "components/Icon";
 import styles from "./Modal.module.scss";
 
 type Props = {
@@ -99,7 +100,7 @@ export const Modal: React.FC<Props> = ({ isOpen, onClose, children }) => {
           aria-label={t("closeWindow")}
           title={t("closeWindow")}
         >
-          <img src="/icons/close.svg" alt={t("closeWindow")} />
+          <Icon name="close" />
         </button>
 
         <div className={styles.content}>{children}</div>

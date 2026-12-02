@@ -2,16 +2,27 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-1);
-  padding: var(--spacing-1) var(--spacing-2);
+  min-height: var(--spacing-6);
+  padding: 0 var(--spacing-2);
   border-radius: var(--border-radius);
-  background-color: var(--color-winter);
+  background-color: var(--color-lichen);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
   white-space: nowrap;
 
-  &:hover {
-    filter: brightness(0.9);
+  > svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-lichen-dark);
+    }
   }
 }
 
-.icon {
-  width: 24px;
+// Keeps the dark outline, mint alone is too faint on the light button
+.-favourite {
+  fill: var(--color-mint);
 }

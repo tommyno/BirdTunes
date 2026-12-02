@@ -11,8 +11,7 @@
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.1s ease, visibility 0.1s ease;
-  background: color-mix(in srgb, var(--color-forrest) 93%, transparent);
-  backdrop-filter: blur(2px);
+  background: color-mix(in srgb, var(--color-green-dark) 80%, transparent);
 
   &.modalVisible {
     opacity: 1;
@@ -22,20 +21,20 @@
 
 .wrap {
   margin: var(--gap);
-  padding: var(--spacing-3);
+  padding: var(--spacing-2);
   background-color: var(--color-white);
-  border-radius: var(--border-radius);
+  border-radius: var(--border-radius-large);
   outline: none;
-  transform: scale(0.9);
+  transform: scale(0.95);
   transition: transform 0.1s ease;
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  max-height: 96dvh;
+  max-height: calc(100dvh - 2 * var(--gap));
 
-  @supports not (max-height: 90dvh) {
-    max-height: 96vh;
+  @supports not (max-height: 100dvh) {
+    max-height: calc(100vh - 2 * var(--gap));
   }
 
   .modalVisible & {
@@ -44,22 +43,29 @@
 }
 
 .closeButton {
-  line-height: 1;
-  padding: var(--spacing-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height);
+  height: var(--control-height);
   position: absolute;
-  top: var(--spacing-5);
-  right: var(--spacing-5);
+  top: var(--spacing-4);
+  right: var(--spacing-4);
   z-index: 9;
   border-radius: 50%;
-  background-color: var(--color-winter);
+  background-color: var(--color-white);
+  color: var(--color-green);
 
-  &:hover {
-    background-color: var(--color-gray);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-lichen);
+    }
   }
 }
 
 .content {
   overflow-y: auto;
+  overscroll-behavior: contain;
   flex: 1;
   -webkit-overflow-scrolling: touch;
 }

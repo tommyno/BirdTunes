@@ -17,12 +17,20 @@ body,
   min-height: 100vh;
 }
 
+// The body is green so iOS shows the header's color behind its status bar and
+// address bar. The page's own background is on .wrap
 body {
   min-width: 320px;
   vertical-align: baseline;
   position: relative;
-  color: var(--color-black);
-  background-color: var(--color-forrest);
+  color: var(--color-charcoal);
+  background-color: var(--color-green);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-green);
+  outline-offset: calc(var(--spacing-1) / 2);
 }
 
 #__next {
@@ -30,21 +38,17 @@ body {
   flex-direction: column;
 }
 
+// Full width, so the background reaches the edges on wide screens
 .wrap {
-  margin: 0 auto;
-  max-width: 1700px;
-  padding: var(--spacing-2) var(--gap) var(--spacing-5);
+  padding: var(--spacing-5) max(var(--gap), (100% - 1700px) / 2);
   background-color: var(--color-white);
-  border-radius: var(--border-radius);
-  position: relative;
-  margin-top: -22px;
   flex: 1 0 auto;
   width: 100%;
 }
 
 .smallWrap {
   max-width: 760px;
-  margin: var(--spacing-3) auto;
+  margin: 0 auto;
 }
 
 // Fade in image when loaded
@@ -59,8 +63,8 @@ body {
 
 .link {
   text-decoration: underline;
-  text-underline-offset: 2px;
-  text-decoration-thickness: 0.5px;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
   color: inherit;
 }
 
@@ -73,5 +77,14 @@ body {
 }
 
 .no-wrap {
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }

@@ -3,7 +3,9 @@ import React, { useState } from "react";
 import { FAVOURITES_STORAGE_KEY } from "constants/storage";
 import { Favourite } from "types/favourites";
 import { useTranslation } from "hooks/useTranslation";
+import { classNames } from "utils/classNames";
 import { getItem, setItem } from "utils/localStorage";
+import { Icon } from "components/Icon";
 import styles from "./FavouriteButton.module.scss";
 
 type Props = {
@@ -33,10 +35,9 @@ export const FavouriteButton: React.FC<Props> = ({
 
   return (
     <button onClick={handleFavourite} className={styles.iconButton}>
-      <img
-        src={`/icons/star${isFavourite ? "-filled" : ""}.svg`}
-        alt=""
-        className={styles.icon}
+      <Icon
+        name="star"
+        className={classNames(isFavourite && styles["-favourite"])}
       />
       {isFavourite ? t("removeFromFavourites") : t("addToFavourites")}
     </button>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useTranslation } from "hooks/useTranslation";
 import { useQueryParam } from "hooks/useQueryParams";
 import { buildHref } from "utils/url";
+import { Icon } from "components/Icon";
 import styles from "./MapLink.module.scss";
 
 export const MapLink: React.FC = () => {
@@ -16,7 +17,7 @@ export const MapLink: React.FC = () => {
       className={styles.link}
       aria-label={t("showMap")}
     >
-      <img src="/icons/pin.svg" className={styles.icon} alt="" />
+      <Icon name="pin" className={styles.icon} />
       <span className={styles.label}>{t("showMap")}</span>
     </Link>
   );

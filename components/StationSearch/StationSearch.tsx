@@ -6,6 +6,7 @@ import { useTranslation } from "hooks/useTranslation";
 import { getQueryParam } from "hooks/useQueryParams";
 import { useStationSearch } from "hooks/useStationSearch";
 import { buildHref } from "utils/url";
+import { Icon } from "components/Icon";
 import { Spinner } from "components/Spinner";
 import { MapLink } from "components/MapLink";
 import styles from "./StationSearch.module.scss";
@@ -52,12 +53,7 @@ export const StationSearch: React.FC = () => {
     <div className={styles.row}>
       <div className={styles.wrap} ref={wrapRef}>
         <div className={styles.inputWrap}>
-          <img
-            src="/icons/search.svg"
-            alt=""
-            className={styles.searchIcon}
-            aria-hidden="true"
-          />
+          <Icon name="search" className={styles.searchIcon} />
           <input
             type="text"
             value={inputValue}

@@ -12,7 +12,7 @@ import { Spinner } from "components/Spinner";
 import { LastUpdated } from "components/LastUpdated";
 import { BirdCardGrid } from "components/BirdCardGrid";
 import { BirdCard } from "components/BirdCard";
-import { Button } from "components/Button";
+import { Tabs } from "components/Tabs";
 import { StationTitle } from "components/StationTitle";
 import { Block } from "components/Block";
 import { NewSpecies } from "components/NewSpecies";
@@ -88,32 +88,31 @@ export const StationView: React.FC<Props> = ({ stationName }) => {
   return (
     <>
       <StationTitle
-        speciesData={displayData}
+        speciesData={data}
         speciesError={speciesError}
         stationId={stationId}
         stationName={stationName}
         isLoadingSpecies={isLoadingSpecies}
       />
 
+      <Block top="2" bottom="4">
+        <Tabs
+          options={sortOptions.map(({ value, label }) => ({
+            value,
+            label: t(label),
+          }))}
+          value={sort}
+          onChange={handleSortBy}
+        />
+      </Block>
+
+      {sort === "search" && <Search />}
+
       <NewSpecies
         cachedSpecies={cachedSpecies}
         freshSpecies={freshSpecies}
         stationId={stationId}
       />
-
-      <Block top="4" bottom="5" center>
-        {sortOptions.map((option) => (
-          <Button
-            key={option.value}
-            onClick={() => handleSortBy(option.value)}
-            isActive={sort === option.value}
-          >
-            {t(option.label)}
-          </Button>
-        ))}
-      </Block>
-
-      {sort === "search" && <Search />}
 
       {isLoadingSpecies && (
         <Block center bottom="4">

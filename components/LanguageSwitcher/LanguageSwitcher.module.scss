@@ -1,21 +1,45 @@
 .wrap {
-  margin-top: var(--spacing-2);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  min-width: 0;
+  min-height: var(--control-height);
+  border-radius: var(--border-radius);
+
+  &:has(:focus-visible) {
+    outline: 3px solid currentColor;
+    outline-offset: var(--spacing-1);
+  }
+}
+
+// Leaves room for the name on the smallest phones
+.globe {
+  @media (max-width: 340px) {
+    display: none;
+  }
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Lines up the arrow itself, not the empty space around it, with the page
+.chevron {
+  width: 16px;
+  height: 16px;
+  margin-right: calc(-1 * var(--spacing-1));
 }
 
 .select {
-  padding: var(--spacing-2) var(--spacing-3);
-  border: 1px solid var(--color-winter);
-  border-radius: var(--border-radius);
-  font-family: var(--font-default);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  // iOS zooms in on anything smaller than 16px
   font-size: 1rem;
   cursor: pointer;
-  background-color: var(--color-white);
-  color: var(--color-black);
-  field-sizing: content;
-
-  &:focus,
-  &:hover {
-    outline: none;
-    border-color: var(--color-forrest);
-  }
+  opacity: 0;
 }

@@ -1,4 +1,5 @@
 import type { AppProps } from "next/app";
+import { Fira_Sans } from "next/font/google";
 import Head from "next/head";
 import Script from "next/script";
 import { SWRConfig } from "swr";
@@ -8,16 +9,31 @@ import { useRestoreLanguage } from "hooks/useRestoreLanguage";
 
 import "styles/index.scss";
 
+// Downloaded at build time and served from our own site. The subsets listed
+// here are preloaded, other alphabets (like Cyrillic) load when needed
+// Italic is for the Latin names
+const firaSans = Fira_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+});
+
 export default function App({ Component, pageProps }: AppProps) {
   const isLocalhost = useIsLocalhost();
   useRestoreLanguage();
 
   return (
     <>
+      <style jsx global>{`
+        :root {
+          --font-fira-sans: ${firaSans.style.fontFamily};
+        }
+      `}</style>
+
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta charSet="utf-8" />
-        <meta name="theme-color" content="#314023" />
+        <meta name="theme-color" content="#12432f" />
         <link
           rel="icon"
           type="image/png"
