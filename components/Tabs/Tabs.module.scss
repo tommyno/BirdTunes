@@ -1,32 +1,32 @@
 .wrap {
   display: flex;
   justify-content: center;
-  border-bottom: calc(var(--spacing-1) / 2) solid var(--color-lichen-dark);
+  gap: var(--spacing-4);
+
+  @media (max-width: 600px) {
+    gap: var(--spacing-3);
+  }
+
+  // Long labels, like the German ones, on the smallest phones
+  @media (max-width: 340px) {
+    gap: var(--spacing-2);
+  }
 }
 
+// Each tab has its own underline, green when selected
 .tab {
-  position: relative;
   display: flex;
   align-items: flex-end;
   min-height: var(--control-height);
-  // Puts the tab's own line on top of the long one
-  margin-bottom: calc(-1 * var(--spacing-1) / 2);
-  // The space between the labels is inside the tabs, so their lines touch
-  padding: 0 var(--spacing-4) var(--spacing-1);
-  border-bottom: var(--spacing-1) solid transparent;
+  padding-bottom: var(--spacing-1);
+  border-bottom: var(--spacing-1) solid var(--color-lichen-dark);
   font-size: var(--text-large);
   line-height: 1.2;
   white-space: nowrap;
   transition: border-color 0.15s ease;
 
   @media (max-width: 600px) {
-    padding-inline: var(--spacing-3);
     font-size: var(--text-base);
-  }
-
-  // Long labels, like the German ones, on the smallest phones
-  @media (max-width: 340px) {
-    padding-inline: var(--spacing-2);
   }
 
   @media (hover: hover) {
@@ -35,22 +35,8 @@
     }
   }
 
-  // Has .line instead
   &.-selected {
-    border-bottom-color: transparent;
+    border-bottom-color: var(--color-green);
     font-weight: var(--weight-medium);
   }
-}
-
-// Covers the selected tab's border, and slides in front of the other tabs
-.line {
-  position: absolute;
-  z-index: 1;
-  right: 0;
-  bottom: calc(-1 * var(--spacing-1));
-  left: 0;
-  height: var(--spacing-1);
-  background-color: var(--color-green);
-  transform-origin: left;
-  pointer-events: none;
 }
