@@ -1,6 +1,10 @@
 import { useRouter } from "next/router";
 
-import { API_BASE_URL } from "constants/birdweather";
+import {
+  API_BASE_URL,
+  API_ORIGIN,
+  MEDIA_ORIGIN,
+} from "constants/birdweather";
 import { getStationCacheKey } from "constants/storage";
 import { getQueryParam } from "hooks/useQueryParams";
 import { getPageTitle } from "utils/species";
@@ -34,11 +38,20 @@ export default function Home() {
 
   return (
     <>
-      <PageHead title={title} />
+      <PageHead title={title}>
+        {/* Open the API and photo connections while the page's script loads,
+            so the species list and first bird photos arrive sooner */}
+        {stationId && (
+          <>
+            <link rel="preconnect" href={API_ORIGIN} crossOrigin="anonymous" />
+            <link rel="preconnect" href={MEDIA_ORIGIN} />
+          </>
+        )}
+      </PageHead>
 
       <Header showArrow={!!stationId} />
 
-      <div className="wrap">
+      <main className="wrap">
         {/* Show when no station is selected */}
         {!stationId && (
           <div className="smallWrap">
@@ -53,7 +66,7 @@ export default function Home() {
 
         {/* Show when a station is selected */}
         {stationId && <StationView stationName={displayStation?.name} />}
-      </div>
+      </main>
 
       <Footer />
     </>

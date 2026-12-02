@@ -8,11 +8,13 @@ import { useModal } from "contexts/ModalContext";
 import { Icon } from "components/Icon";
 import styles from "./BirdCard.module.scss";
 
+// isPriority loads the photo right away, for cards in the first screen
 type Props = {
   data: BirdModalData;
+  isPriority?: boolean;
 };
 
-export const BirdCard: React.FC<Props> = ({ data }) => {
+export const BirdCard: React.FC<Props> = ({ data, isPriority }) => {
   const { openBirdModal } = useModal();
   const { t, locale } = useTranslation();
 
@@ -42,7 +44,8 @@ export const BirdCard: React.FC<Props> = ({ data }) => {
             src={data.imageUrl}
             alt={data.commonName}
             className="fade-in-image fade-in-image-remove"
-            loading="lazy"
+            loading={isPriority ? "eager" : "lazy"}
+            fetchPriority={isPriority ? "high" : "auto"}
             width={400}
             height={400}
             onLoad={(e) =>

@@ -48,7 +48,7 @@ export const DetectionRow: React.FC<Props> = ({
 
   const when = (
     <span className={styles.when}>
-      <span className={styles.time}>{time}</span>
+      <span className={styles.time}>{time}</span>{" "}
       <span className={styles.date}>{date}</span>
     </span>
   );
@@ -144,8 +144,12 @@ export const DetectionRow: React.FC<Props> = ({
       <button
         className={styles.playButton}
         onClick={onTogglePlay}
-        aria-label={`${t(isPlaying ? "pause" : "play")} ${date} ${time}`}
       >
+        {/* The name comes from the visible time and date, so voice control
+            users can say what they see */}
+        <span className="visually-hidden">
+          {t(isPlaying ? "pause" : "play")}{" "}
+        </span>
         <span className={styles.icon}>
           {isLoading ? (
             <span className={styles.spinner} />

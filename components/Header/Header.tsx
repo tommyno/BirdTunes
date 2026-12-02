@@ -18,7 +18,7 @@ export const Header: React.FC<Props> = ({ showArrow = true }) => {
   const [lang] = useQueryParam({ key: "lang" });
 
   return (
-    <div className={styles.header}>
+    <header className={styles.header}>
       <h1 className={styles.title}>
         <Link href={buildHref("/", { lang })} className={styles.logoWrap}>
           {showArrow && (
@@ -32,6 +32,6 @@ export const Header: React.FC<Props> = ({ showArrow = true }) => {
         </Link>
       </h1>
       <LanguageSwitcher />
-    </div>
+    </header>
   );
 };

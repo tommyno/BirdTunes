@@ -6,7 +6,9 @@ import { classNames } from "utils/classNames";
 import { Icon } from "components/Icon";
 import styles from "./Modal.module.scss";
 
+// labelledBy is the id of the heading that names the dialog
 type Props = {
+  labelledBy: string;
   onClose: () => void;
   children: React.ReactNode;
 };
@@ -15,7 +17,7 @@ const FOCUSABLE_SELECTOR =
   'a[href], button, textarea, input, select, [tabindex]:not([tabindex="-1"])';
 
 // Only mounted while open: closing unmounts it
-export const Modal: React.FC<Props> = ({ onClose, children }) => {
+export const Modal: React.FC<Props> = ({ labelledBy, onClose, children }) => {
   const [isVisible, setIsVisible] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -94,6 +96,7 @@ export const Modal: React.FC<Props> = ({ onClose, children }) => {
       onClick={handleBackdropClick}
       role="dialog"
       aria-modal="true"
+      aria-labelledby={labelledBy}
     >
       <div className={styles.wrap} ref={modalRef} tabIndex={-1}>
         <button

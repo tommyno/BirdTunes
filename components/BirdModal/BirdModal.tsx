@@ -1,3 +1,4 @@
+import { useId } from "react";
 import useSWR from "swr";
 
 import { API_BASE_URL } from "constants/birdweather";
@@ -26,6 +27,7 @@ type Props = {
 
 export const BirdModal: React.FC<Props> = ({ data: bird, onClose }) => {
   const { t, locale } = useTranslation();
+  const titleId = useId();
 
   const encyclopediaUrl = getEncyclopediaUrl({
     commonName: bird.commonName,
@@ -61,7 +63,7 @@ export const BirdModal: React.FC<Props> = ({ data: bird, onClose }) => {
   } = useModalAudioPlayer();
 
   return (
-    <Modal onClose={onClose}>
+    <Modal labelledBy={titleId} onClose={onClose}>
       <div className={styles.content}>
         <div className={styles.imageWrap}>
           <img
@@ -81,7 +83,9 @@ export const BirdModal: React.FC<Props> = ({ data: bird, onClose }) => {
 
         <div className={styles.details}>
           <div className={styles.heading}>
-            <h2 className={styles.title}>{bird.commonName}</h2>
+            <h2 id={titleId} className={styles.title}>
+              {bird.commonName}
+            </h2>
 
             <ExternalLink
               href={encyclopediaUrl}

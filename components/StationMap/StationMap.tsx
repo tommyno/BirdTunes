@@ -353,7 +353,7 @@ export const StationMap: React.FC = () => {
   }, [map, data, focusedStationId]);
 
   return (
-    <div className={styles.wrap}>
+    <main className={styles.wrap}>
       <div ref={mapContainerRef} className={styles.map} />
 
       {data && (
@@ -373,6 +373,6 @@ export const StationMap: React.FC = () => {
       )}
 
       {error && <p className={styles.status}>{t("stationsError")}</p>}
-    </div>
+    </main>
   );
 };

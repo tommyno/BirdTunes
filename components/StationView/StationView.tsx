@@ -26,6 +26,10 @@ const sortOptions: { value: string; label: TranslationKey }[] = [
   { value: "search", label: "search" },
 ];
 
+// The widest grid row, and about the first screen on a phone. These photos
+// skip lazy loading, since they decide when the page looks loaded
+const PRIORITY_CARD_COUNT = 5;
+
 type Props = {
   stationName?: string;
 };
@@ -121,8 +125,12 @@ export const StationView: React.FC<Props> = ({ stationName }) => {
 
       <div style={{ position: "relative" }}>
         <BirdCardGrid>
-          {speciesList.map((species) => (
-            <BirdCard key={species.id} data={{ ...species, stationId }} />
+          {speciesList.map((species, index) => (
+            <BirdCard
+              key={species.id}
+              data={{ ...species, stationId }}
+              isPriority={index < PRIORITY_CARD_COUNT}
+            />
           ))}
         </BirdCardGrid>
 

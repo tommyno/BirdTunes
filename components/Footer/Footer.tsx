@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
   const homeHref = buildHref("/", { lang });
 
   return (
-    <div className={styles.footer}>
+    <footer className={styles.footer}>
       <Link href={homeHref} className={styles.logoLink}>
         <Logo isSinging className={styles.logo} />
         <span className="visually-hidden">BirdTunes</span>
@@ -22,6 +22,6 @@ export const Footer: React.FC = () => {
       <Link href={`${homeHref}#about`} className="link">
         {t("aboutBirdTunes")}
       </Link>
-    </div>
+    </footer>
   );
 };
