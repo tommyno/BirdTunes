@@ -17,14 +17,14 @@ body,
   min-height: 100vh;
 }
 
-// The body is green so iOS shows the header's color behind its status bar and
-// address bar. The page's own background is on .wrap
+// The body is white so iOS doesn't tint the bottom address bar green. The
+// green behind the status bar comes from the theme-color in _app.tsx
 body {
   min-width: 320px;
   vertical-align: baseline;
   position: relative;
   color: var(--color-charcoal);
-  background-color: var(--color-green);
+  background-color: var(--color-white);
   -webkit-tap-highlight-color: transparent;
 }
 
