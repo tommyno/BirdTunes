@@ -23,11 +23,15 @@ export const Modal: React.FC<Props> = ({ onClose, children }) => {
 
   useBodyFreeze();
 
-  // Move focus into the dialog, so keyboard and screen reader users land in
-  // it, and back to whatever opened it once it closes
+  // Starts hidden for one frame, so the fade-in has something to fade from
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIsVisible(true);
+  }, []);
+
+  // Give focus back to whatever opened the dialog once it closes
   useEffect(() => {
     const previouslyFocused = document.activeElement;
-    closeButtonRef.current?.focus({ preventScroll: true });
 
     return () => {
       if (previouslyFocused instanceof HTMLElement) {
@@ -36,11 +40,12 @@ export const Modal: React.FC<Props> = ({ onClose, children }) => {
     };
   }, []);
 
-  // Starts hidden for one frame, so the fade-in has something to fade from
+  // Move focus into the dialog, so keyboard and screen reader users land in
+  // it. Waits until it's visible, since a hidden element can't take focus
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setIsVisible(true);
-  }, []);
+    if (!isVisible) return;
+    closeButtonRef.current?.focus({ preventScroll: true });
+  }, [isVisible]);
 
   // Escape closes, Tab and Shift+Tab stay inside the dialog
   useEffect(() => {
