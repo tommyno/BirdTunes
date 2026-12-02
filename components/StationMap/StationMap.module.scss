@@ -1,7 +1,10 @@
+// Tucked under the header with rounded top corners, like the other pages
 .wrap {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
+  margin-top: calc(-1 * var(--border-radius-large));
+  border-radius: var(--border-radius-large) var(--border-radius-large) 0 0;
   background-color: var(--color-white);
   overflow: hidden;
 }

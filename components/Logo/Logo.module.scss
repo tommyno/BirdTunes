@@ -2,4 +2,6 @@
   flex: none;
   width: auto;
   height: var(--spacing-7);
+  // Lets the legs reach outside the logo
+  overflow: visible;
 }

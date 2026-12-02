@@ -38,9 +38,15 @@ body {
   flex-direction: column;
 }
 
-// Full width, so the background reaches the edges on wide screens
+// Full width, so the background reaches the edges on wide screens. Tucked
+// under the header and footer with rounded corners, so the green wraps around
+// the page
 .wrap {
+  position: relative;
+  z-index: 1;
+  margin: calc(-1 * var(--border-radius-large)) 0;
   padding: var(--spacing-5) var(--page-gutter);
+  border-radius: var(--border-radius-large);
   background-color: var(--color-white);
   flex: 1 0 auto;
   width: 100%;

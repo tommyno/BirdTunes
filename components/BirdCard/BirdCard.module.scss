@@ -1,5 +1,5 @@
 .card {
-  border-radius: var(--border-radius);
+  border-radius: var(--border-radius-large);
   cursor: pointer;
 
   @media (hover: hover) {
@@ -15,7 +15,7 @@
 
 .photo {
   overflow: hidden;
-  border-radius: var(--border-radius);
+  border-radius: var(--border-radius-large);
   background-color: var(--color-lichen-dark);
 
   img {

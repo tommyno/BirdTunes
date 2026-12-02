@@ -8,7 +8,7 @@
   object-fit: cover;
   // Keeps more of the top when cropped, where the bird's head usually is
   object-position: 50% 25%;
-  border-radius: var(--border-radius);
+  border-radius: var(--border-radius-large);
   background-color: var(--color-lichen-dark);
   // Leaves room for the name and five recordings below, so the photo is
   // only cropped on screens too short to fit everything. Very short screens

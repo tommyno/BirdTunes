@@ -23,7 +23,8 @@
   margin: var(--gap);
   padding: var(--spacing-2);
   background-color: var(--color-white);
-  border-radius: var(--border-radius-large);
+  // Follows the curve of the photo inside, one padding further out
+  border-radius: calc(var(--border-radius-large) + var(--spacing-2));
   outline: none;
   transform: scale(0.95);
   transition: transform 0.1s ease;

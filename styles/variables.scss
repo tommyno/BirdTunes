@@ -52,9 +52,10 @@
   --gap: var(--spacing-3);
   --page-gutter: max(var(--gap), (100% - 1700px) / 2);
 
-  // Border: nearly square, like printed plates
-  --border-radius: 3px;
-  --border-radius-large: 5px;
+  // Border: soft, rounded corners. Small for buttons and fields, large for
+  // photos, panels and the page itself
+  --border-radius: var(--spacing-2);
+  --border-radius-large: var(--spacing-3);
 
   // Smallest comfortable height for things you tap
   --control-height: 44px;

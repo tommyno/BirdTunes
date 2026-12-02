@@ -3,7 +3,9 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--spacing-3);
-  padding: var(--spacing-2) var(--page-gutter);
+  // The page's rounded top corners lie on the extra space at the bottom
+  padding: var(--spacing-1) var(--page-gutter)
+    calc(var(--spacing-1) + var(--border-radius-large));
   background-color: var(--color-green);
   color: var(--color-white);
 
@@ -15,6 +17,7 @@
 
 .title {
   flex: none;
+  font-size: 1.25rem;
 }
 
 .logoWrap {

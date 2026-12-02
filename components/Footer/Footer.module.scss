@@ -1,5 +1,7 @@
 .footer {
-  padding: var(--spacing-4) var(--page-gutter);
+  // The page's rounded bottom corners lie on the extra space at the top
+  padding: calc(var(--spacing-4) + var(--border-radius-large))
+    var(--page-gutter) var(--spacing-4);
   display: flex;
   justify-content: space-between;
   background-color: var(--color-green);
