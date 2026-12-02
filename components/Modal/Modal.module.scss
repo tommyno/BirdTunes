@@ -21,6 +21,7 @@
 
 .wrap {
   margin: var(--gap);
+  padding: var(--spacing-2);
   background-color: var(--color-white);
   border-radius: var(--border-radius-large);
   outline: none;
@@ -30,10 +31,10 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  max-height: 96dvh;
+  max-height: calc(100dvh - 2 * var(--gap));
 
-  @supports not (max-height: 90dvh) {
-    max-height: 96vh;
+  @supports not (max-height: 100dvh) {
+    max-height: calc(100vh - 2 * var(--gap));
   }
 
   .modalVisible & {
@@ -48,8 +49,8 @@
   width: var(--control-height);
   height: var(--control-height);
   position: absolute;
-  top: var(--spacing-2);
-  right: var(--spacing-2);
+  top: var(--spacing-4);
+  right: var(--spacing-4);
   z-index: 9;
   border-radius: 50%;
   background-color: var(--color-white);

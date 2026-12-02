@@ -4,19 +4,24 @@
 
 .image {
   width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  // Keeps more of the top when cropped, where the bird's head usually is
+  object-position: 50% 25%;
+  border-radius: var(--border-radius);
   background-color: var(--color-lichen-dark);
-
-  // Crop the photo on short screens, so there's room for the recordings.
-  // Keeps more of the top, where the bird's head usually is
-  @media (max-height: 740px) {
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    object-position: 50% 25%;
-  }
+  // Leaves room for the name and five recordings below, so the photo is
+  // only cropped on screens too short to fit everything. Very short screens
+  // keep at least half the screen for the photo and scroll instead
+  max-height: max(50vh, calc(100vh - 3 * var(--spacing-11) - var(--spacing-8)));
+  max-height: max(
+    50dvh,
+    calc(100dvh - 3 * var(--spacing-11) - var(--spacing-8))
+  );
 }
 
 .details {
-  padding: var(--spacing-3);
+  padding-top: var(--spacing-3);
 }
 
 .title {
@@ -43,6 +48,7 @@
 }
 
 .detectionsTitle {
-  margin: var(--spacing-4) 0 var(--spacing-2);
-  font-size: var(--text-base);
+  margin: var(--spacing-3) 0 var(--spacing-2);
+  font-size: var(--text-small);
+  color: var(--color-gray);
 }
