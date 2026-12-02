@@ -10,12 +10,13 @@ const popularStations: Favourite[] = [
   { stationId: "12540", stationName: "Abbey Road Allotments (England)" },
   { stationId: "4445", stationName: "Würenlingen (Switzerland)" },
   { stationId: "11264", stationName: "Sanjiacun (China)" },
-  { stationId: "5566", stationName: "Sunshine Coast (Australia)" },
   { stationId: "17860", stationName: "Brisbane (Australia)" },
   { stationId: "19519", stationName: "Eastside Landing (Canada)" },
   { stationId: "19555", stationName: "Austin (USA)" },
   { stationId: "10737", stationName: "National park (Belize)" },
-  { stationId: "9049", stationName: "Amazonas (Brazil)" },
+  { stationId: "30631", stationName: "Sachaguatusa (Ecuador)" },
+  { stationId: "29486", stationName: "Hakusembe (Namibia)" },
+  { stationId: "6977", stationName: "Pong Daeng (Thailand)" },
 ];
 
 export const PopularStations: React.FC = () => {
