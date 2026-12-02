@@ -89,7 +89,7 @@
 .time {
   font-size: var(--text-small);
   font-weight: var(--weight-medium);
-  font-variant-numeric: lining-nums tabular-nums;
+  font-variant-numeric: tabular-nums;
 }
 
 .date {
@@ -145,7 +145,7 @@
   min-width: var(--spacing-5);
   text-align: right;
   font-size: var(--text-xsmall);
-  font-variant-numeric: lining-nums tabular-nums;
+  font-variant-numeric: tabular-nums;
   color: var(--row-muted);
 }
 

@@ -1,5 +1,5 @@
 import type { AppProps } from "next/app";
-import { Alegreya, Alegreya_Sans } from "next/font/google";
+import { Fira_Sans } from "next/font/google";
 import Head from "next/head";
 import Script from "next/script";
 import { SWRConfig } from "swr";
@@ -11,14 +11,11 @@ import "styles/index.scss";
 
 // Downloaded at build time and served from our own site. The subsets listed
 // here are preloaded, other alphabets (like Cyrillic) load when needed
-const alegreya = Alegreya({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-});
-
-const alegreyaSans = Alegreya_Sans({
+// Italic is for the Latin names
+const firaSans = Fira_Sans({
   subsets: ["latin"],
   weight: ["400", "500"],
+  style: ["normal", "italic"],
 });
 
 export default function App({ Component, pageProps }: AppProps) {
@@ -29,8 +26,7 @@ export default function App({ Component, pageProps }: AppProps) {
     <>
       <style jsx global>{`
         :root {
-          --font-alegreya: ${alegreya.style.fontFamily};
-          --font-alegreya-sans: ${alegreyaSans.style.fontFamily};
+          --font-fira-sans: ${firaSans.style.fontFamily};
         }
       `}</style>
 

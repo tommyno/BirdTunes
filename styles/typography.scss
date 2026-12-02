@@ -8,9 +8,6 @@ body {
   font-size: var(--text-base);
   font-weight: normal;
   line-height: 1.4;
-  // Alegreya's own numbers go up and down like lowercase letters, which is
-  // hard to scan with this many counts and times
-  font-variant-numeric: lining-nums;
 }
 
 h1,
@@ -24,7 +21,6 @@ h4 {
 
 h1,
 h2 {
-  font-family: var(--font-serif);
   font-size: var(--text-heading);
 }
 

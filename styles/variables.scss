@@ -1,18 +1,18 @@
 // Global variables
 :root {
 
-  // Fonts (--font-alegreya and --font-alegreya-sans are set up in pages/_app.tsx)
-  // Languages Alegreya doesn't cover, like Japanese, use the system fonts
-  --font-default: var(--font-alegreya-sans), system-ui, sans-serif;
-  --font-serif: var(--font-alegreya), Georgia, serif;
+  // Font (--font-fira-sans is set up in pages/_app.tsx)
+  // Languages Fira Sans doesn't cover, like Japanese, use the system fonts
+  --font-default: var(--font-fira-sans), system-ui, sans-serif;
 
-  // Font sizes, a step bigger than usual since Alegreya looks small for its size
-  --text-xsmall: 0.875rem;
-  --text-small: 1rem;
-  --text-base: 1.125rem;
-  --text-large: 1.25rem;
-  --text-heading: 1.625rem;
-  --text-title: clamp(2rem, 1.6rem + 1.5vw, 2.5rem);
+  // Font sizes. Text fields use --text-base, since iOS zooms in on anything
+  // smaller than 16px
+  --text-xsmall: 0.8125rem;
+  --text-small: 0.9375rem;
+  --text-base: 1rem;
+  --text-large: 1.125rem;
+  --text-heading: 1.5rem;
+  --text-title: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
 
   // Only weights 400 and 500 are loaded
   --weight-medium: 500;
