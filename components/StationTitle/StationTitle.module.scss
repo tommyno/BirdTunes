@@ -44,8 +44,8 @@
   gap: var(--spacing-1);
   min-height: var(--spacing-6);
   padding: 0 var(--spacing-2);
+  // Ghost buttons, so they don't look like the filled totals badges below
   border-radius: var(--border-radius);
-  background-color: var(--color-lichen);
   font-size: var(--text-small);
   font-weight: var(--weight-medium);
   white-space: nowrap;
@@ -57,7 +57,7 @@
 
   @media (hover: hover) {
     &:hover {
-      background-color: var(--color-lichen-dark);
+      background-color: var(--color-lichen);
     }
   }
 }
