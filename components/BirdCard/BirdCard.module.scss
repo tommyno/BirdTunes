@@ -49,16 +49,16 @@
 
 .title {
   margin-top: var(--spacing-2);
-  font-size: 1.25rem;
+  font-size: var(--text-large);
   hyphens: auto;
   overflow-wrap: anywhere;
 
   @media (min-width: 600px) {
-    font-size: 1.4rem;
+    font-size: 1.25rem;
   }
 
   @media (min-width: 1000px) {
-    font-size: var(--text-heading);
+    font-size: 1.375rem;
   }
 }
 
