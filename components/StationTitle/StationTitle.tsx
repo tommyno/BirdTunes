@@ -101,10 +101,11 @@ export const StationTitle: React.FC<Props> = ({
         </div>
       )}
 
-      {!isLoadingSpecies && (
+      {speciesData && !isLoadingSpecies && (
         <p className={styles.totals}>
           <span>
-            <strong>{speciesData?.length || 0}</strong> {t("species")}
+            <strong>{formatNumber(speciesData.length, lang)}</strong>{" "}
+            {t("species")}
           </span>
           <span>
             <strong>{formatNumber(totalDetections ?? 0, lang)}</strong>{" "}

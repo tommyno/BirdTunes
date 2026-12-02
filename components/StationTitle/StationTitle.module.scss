@@ -1,3 +1,7 @@
+.wrap {
+  text-align: center;
+}
+
 .title {
   font-size: var(--text-title);
 }
@@ -10,9 +14,13 @@
   margin: calc(-1 * var(--spacing-1)) 0;
   padding: var(--spacing-1) 0;
   border-radius: var(--border-radius);
-  text-align: left;
   line-height: inherit;
   overflow-wrap: anywhere;
+
+  // As wide as the arrow and its gap, so the name itself is centered
+  @media (min-width: 601px) {
+    padding-left: var(--spacing-6);
+  }
 }
 
 .expandIcon {
@@ -29,8 +37,9 @@
 .iconWrap {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--spacing-2);
-  margin: var(--spacing-2) 0 var(--spacing-3);
+  margin: var(--spacing-3) 0;
 }
 
 .iconButton {
@@ -54,11 +63,24 @@
 .totals {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--spacing-4);
-  margin-top: var(--spacing-1);
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 var(--spacing-5);
+  margin-top: var(--spacing-2);
+  font-size: var(--text-base);
+  line-height: 1.2;
   color: var(--color-gray);
 
   strong {
+    font-size: 1.25em;
     color: var(--color-charcoal);
+  }
+
+  @media (max-width: 600px) {
+    column-gap: var(--spacing-4);
+
+    strong {
+      font-size: inherit;
+    }
   }
 }

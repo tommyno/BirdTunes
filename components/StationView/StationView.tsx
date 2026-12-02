@@ -12,7 +12,7 @@ import { Spinner } from "components/Spinner";
 import { LastUpdated } from "components/LastUpdated";
 import { BirdCardGrid } from "components/BirdCardGrid";
 import { BirdCard } from "components/BirdCard";
-import { Segmented } from "components/Segmented";
+import { Tabs } from "components/Tabs";
 import { StationTitle } from "components/StationTitle";
 import { Block } from "components/Block";
 import { NewSpecies } from "components/NewSpecies";
@@ -88,21 +88,15 @@ export const StationView: React.FC<Props> = ({ stationName }) => {
   return (
     <>
       <StationTitle
-        speciesData={displayData}
+        speciesData={data}
         speciesError={speciesError}
         stationId={stationId}
         stationName={stationName}
         isLoadingSpecies={isLoadingSpecies}
       />
 
-      <NewSpecies
-        cachedSpecies={cachedSpecies}
-        freshSpecies={freshSpecies}
-        stationId={stationId}
-      />
-
-      <Block top="4" bottom="4">
-        <Segmented
+      <Block top="2" bottom="4">
+        <Tabs
           options={sortOptions.map(({ value, label }) => ({
             value,
             label: t(label),
@@ -114,8 +108,14 @@ export const StationView: React.FC<Props> = ({ stationName }) => {
 
       {sort === "search" && <Search />}
 
+      <NewSpecies
+        cachedSpecies={cachedSpecies}
+        freshSpecies={freshSpecies}
+        stationId={stationId}
+      />
+
       {isLoadingSpecies && (
-        <Block bottom="4">
+        <Block center bottom="4">
           {cachedSpecies.length > 0 ? (
             <p className="color-muted">
               {t("updating")}
