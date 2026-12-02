@@ -19,6 +19,7 @@ export const MapLink: React.FC = () => {
     >
       <Icon name="pin" className={styles.icon} />
       <span className={styles.label}>{t("showMap")}</span>
+      <span className={styles.shortLabel}>{t("map")}</span>
     </Link>
   );
 };

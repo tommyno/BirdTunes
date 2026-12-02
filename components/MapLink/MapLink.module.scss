@@ -23,9 +23,16 @@
   height: 24px;
 }
 
-// Icon-only button on small screens
+// "Show map" on wide screens, "Map" on phones, and only the icon on the
+// smallest ones, so the search placeholder isn't cut off
 .label {
   @media (max-width: 500px) {
+    display: none;
+  }
+}
+
+.shortLabel {
+  @media (min-width: 501px), (max-width: 360px) {
     display: none;
   }
 }
