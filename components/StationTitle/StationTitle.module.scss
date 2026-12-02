@@ -65,22 +65,22 @@
 .totals {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
   justify-content: center;
-  gap: 0 var(--spacing-3);
+  gap: var(--spacing-2);
   margin-top: var(--spacing-2);
-  font-size: var(--text-base);
-  line-height: 1.2;
-  color: var(--color-gray);
 
-  strong {
-    font-size: 1.25em;
-    color: var(--color-charcoal);
+  > span {
+    padding: var(--spacing-1) var(--spacing-2);
+    border-radius: var(--border-radius);
+    background-color: var(--color-lichen);
+    font-size: var(--text-small);
+    line-height: 1.2;
+    color: var(--color-gray);
+    white-space: nowrap;
   }
 
-  @media (max-width: 600px) {
-    strong {
-      font-size: inherit;
-    }
+  strong {
+    font-weight: var(--weight-medium);
+    color: var(--color-charcoal);
   }
 }

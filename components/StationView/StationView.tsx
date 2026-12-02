@@ -86,7 +86,6 @@ export const StationView: React.FC<Props> = ({ stationName }) => {
         speciesError={speciesError}
         stationId={stationId}
         stationName={stationName}
-        isLoadingSpecies={isLoadingSpecies}
       />
 
       <Block top="2" bottom="4">

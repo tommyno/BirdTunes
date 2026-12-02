@@ -17,7 +17,6 @@ type Props = {
   speciesError?: Error | null;
   stationId: string;
   stationName?: string;
-  isLoadingSpecies?: boolean;
 };
 
 export const StationTitle: React.FC<Props> = ({
@@ -25,7 +24,6 @@ export const StationTitle: React.FC<Props> = ({
   speciesError,
   stationId,
   stationName,
-  isLoadingSpecies,
 }) => {
   const { t } = useTranslation();
   const [lang] = useQueryParam({ key: "lang" });
@@ -36,6 +34,13 @@ export const StationTitle: React.FC<Props> = ({
     (total, species) => total + species.detections.total,
     0,
   );
+
+  // A dash keeps the badges in place until the numbers have loaded
+  const speciesCount = speciesData
+    ? formatNumber(speciesData.length, lang)
+    : "–";
+  const detectionsCount =
+    totalDetections !== undefined ? formatNumber(totalDetections, lang) : "–";
 
   const displayName = cleanStationName(stationName) || t("loading");
 
@@ -102,15 +107,13 @@ export const StationTitle: React.FC<Props> = ({
         </div>
       )}
 
-      {speciesData && !isLoadingSpecies && (
+      {!speciesError && (
         <p className={styles.totals}>
           <span>
-            <strong>{formatNumber(speciesData.length, lang)}</strong>{" "}
-            {t("species")}
+            <strong>{speciesCount}</strong> {t("species")}
           </span>
           <span>
-            <strong>{formatNumber(totalDetections ?? 0, lang)}</strong>{" "}
-            {t("detections")}
+            <strong>{detectionsCount}</strong> {t("detections")}
           </span>
         </p>
       )}
