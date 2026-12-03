@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { useRouter } from "next/router";
 
 import { setQueryParams } from "hooks/useQueryParams";
-import { storeLanguage } from "hooks/useRestoreLanguage";
+import { storeLanguage } from "hooks/useRestoreSettings";
 import { useTranslation } from "hooks/useTranslation";
 import { Icon } from "components/Icon";
 import styles from "./LanguageSwitcher.module.scss";

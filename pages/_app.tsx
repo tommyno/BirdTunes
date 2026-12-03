@@ -5,7 +5,7 @@ import Script from "next/script";
 import { SWRConfig } from "swr";
 import { ModalProvider } from "contexts/ModalContext";
 import { useIsLocalhost } from "hooks/useIsLocalhost";
-import { useRestoreLanguage } from "hooks/useRestoreLanguage";
+import { useRestoreSettings } from "hooks/useRestoreSettings";
 
 import "styles/index.scss";
 
@@ -22,7 +22,7 @@ const nunito = Nunito({
 
 export default function App({ Component, pageProps }: AppProps) {
   const isLocalhost = useIsLocalhost();
-  useRestoreLanguage();
+  useRestoreSettings();
 
   return (
     <>
