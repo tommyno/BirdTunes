@@ -61,17 +61,17 @@ export const translations = {
     no: "observasjoner",
     sv: "observationerna",
   },
-  last: {
-    en: "Last",
-    de: "Zuletzt",
-    no: "Siste",
-    sv: "Senaste",
-  },
   lastUpdated: {
     en: "Updated",
     de: "Aktualisiert",
     no: "Oppdatert",
     sv: "Uppdaterad",
+  },
+  morePhotos: {
+    en: "More photos of the bird on fuglebilder.net",
+    de: "Weitere Fotos des Vogels auf fuglebilder.net",
+    no: "Flere bilder av fuglen på fuglebilder.net",
+    sv: "Fler bilder av fågeln på fuglebilder.net",
   },
   closeWindow: {
     en: "Close window",

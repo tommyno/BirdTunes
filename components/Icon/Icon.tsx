@@ -9,6 +9,12 @@ const icons = {
   arrowLeft: <path d="M19 12H5M11 6l-6 6 6 6" />,
   arrowUp: <path d="M12 19V5M6 11l6-6 6 6" />,
   arrowUpRight: <path d="M7 17 17 7M9 7h8v8" />,
+  camera: (
+    <>
+      <path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h3L9 4.5h6L16.5 7h3A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" />
+      <circle cx="12" cy="13" r="3.5" />
+    </>
+  ),
   chevronDown: <path d="m6 9 6 6 6-6" />,
   close: <path d="M18 6 6 18M6 6l12 12" />,
   globe: (

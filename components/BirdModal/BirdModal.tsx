@@ -8,6 +8,7 @@ import { useTranslation } from "hooks/useTranslation";
 import { useModalAudioPlayer } from "hooks/useModalAudioPlayer";
 import { getEncyclopediaUrl } from "utils/encyclopedia";
 import { fetcher } from "utils/fetcher";
+import { getFuglebilderUrl } from "utils/fuglebilder";
 import { formatNumber } from "utils/number";
 import { ExternalLink } from "components/ExternalLink";
 import { Icon } from "components/Icon";
@@ -75,8 +76,19 @@ export const BirdModal: React.FC<Props> = ({ data: bird, onClose }) => {
             height={400}
           />
 
+          {locale === "no" && (
+            <ExternalLink
+              href={getFuglebilderUrl(bird.commonName)}
+              className={styles.photosLink}
+              aria-label={t("morePhotos")}
+              title={t("morePhotos")}
+            >
+              <Icon name="camera" className={styles.cornerIcon} />
+            </ExternalLink>
+          )}
+
           <div className={styles.observations}>
-            <Icon name="sound" className={styles.soundIcon} />
+            <Icon name="sound" className={styles.cornerIcon} />
             {formatNumber(bird.detections.total, locale)} {t("detections")}
           </div>
         </div>
@@ -95,10 +107,6 @@ export const BirdModal: React.FC<Props> = ({ data: bird, onClose }) => {
               {bird.scientificName}
             </ExternalLink>
           </div>
-
-          <h3 className={styles.detectionsTitle}>
-            {t("last")} {detections?.length} {t("detections")}
-          </h3>
 
           {isLoading && <Spinner />}
 
